@@ -1,0 +1,113 @@
+Here is a complete, structured technical note covering the hardware mechanics, root cause analysis, software implementation, and calibration steps for your MG996R continuous rotation servo setup.
+
+---
+
+### **Technical Note: MG996R Continuous Rotation Servo Control & Debugging**
+
+**1. Overview & Hardware Behavior**
+Standard positional servos use internal potentiometers for position feedback to rotate between $0^\circ$ and $180^\circ$. A **continuous rotation servo** (like the MG996R 360°) has its internal feedback loop disconnected or modified.
+
+Instead of controlling position, the PWM pulse width directly controls **speed and direction**:
+
+* **1.0 ms pulse (OCR1A = 2000):** Full Speed Clockwise (CW)
+* **1.5 ms pulse (OCR1A = 3000):** Neutral / Stop Zone
+* **2.0 ms pulse (OCR1A = 4000):** Full Speed Counter-Clockwise (CCW)
+
+---
+
+**2. Root Cause Analysis (Why Previous Attempts Failed)**
+
+* **Issue 1: Flashing Mismatch Error (`0x000024F8` / `0x000026B8`)**
+* *Cause:* Using variable-length parameters in software delay functions (`_delay_us(variable)`) forced the AVR-GCC compiler to pull heavy floating-point and mathematical libraries into memory. This blew past the ATmega's maximum Flash size during compile.
+* *Secondary Cause:* Current spikes from the MG996R servo motor pulling from the power rail caused voltage drops during SPI flash verification, leading to corrupt writes.
+
+
+* **Issue 2: Motor Rotating in Only One Direction**
+* *Cause:* Software delay loops (`for` loops calling `_delay_us(1)`) introduce overhead and instruction-cycle delays. This jitter distorted the pulse widths, keeping the signal locked inside a single direction zone (e.g., both 1.0 ms and 2.0 ms targets ended up being read as $<1.5\text{ ms}$ pulses by the motor driver).
+
+
+
+---
+
+**3. Hardware Connection Reference**
+
+* **Microcontroller:** ATmega16 / ATmega32 (DIP-40) running at 16 MHz external crystal (Pins 12 & 13 with 22pF load caps).
+* **PWM Signal Output:** **PD5 / OC1A (Pin 19)** connected directly to Servo Signal wire (Orange/Yellow).
+* **Reset Circuit:** Pin 9 (RESET) pulled HIGH to +5V via a 10k$\Omega$ resistor.
+* **Power Supply Isolation:**
+* Servo VCC/GND **must** be powered from an external 5V–6V high-current source.
+* **Common Ground:** External power GND **must** connect to ATmega breadboard GND.
+* **Flashing Rule:** Always disconnect servo VCC/power when flashing via USBasp to prevent verification failures.
+
+
+
+---
+
+**4. Reference Working Code (Timer1 Hardware PWM)**
+
+```c
+#define F_CPU 16000000UL // 16 MHz External Crystal
+
+#include <avr/io.h>
+#include <util/delay.h>
+
+// Pulse Widths for 16MHz Clock with Prescaler 8 (ICR1 = 39999 -> 20ms period)
+#define PULSE_CW    2000  // 1.0 ms -> Full Speed CW
+#define PULSE_STOP  3000  // 1.5 ms -> Stop / Neutral
+#define PULSE_CCW   4000  // 2.0 ms -> Full Speed CCW
+
+void PWM_Init(void)
+{
+    // Set PD5 (OC1A) as Output Pin
+    DDRD |= (1 << PD5);
+
+    // Set Timer1 to Fast PWM Mode 14 (TOP = ICR1, Clear OC1A on Compare Match)
+    TCCR1A = (1 << COM1A1) | (1 << WGM11);
+    TCCR1B = (1 << WGM13) | (1 << WGM12) | (1 << CS11); // Prescaler = 8
+
+    // Set TOP for 50 Hz PWM frequency (20 ms period)
+    // Formula: (16,000,000 Hz / (8 * 50 Hz)) - 1 = 39999
+    ICR1 = 39999;
+}
+
+int main(void)
+{
+    PWM_Init();
+
+    while (1)
+    {
+        // Direction 1: Clockwise
+        OCR1A = PULSE_CW;
+        _delay_ms(3000);
+
+        // Pause
+        OCR1A = PULSE_STOP;
+        _delay_ms(2000);
+
+        // Direction 2: Counter-Clockwise
+        OCR1A = PULSE_CCW;
+        _delay_ms(3000);
+
+        // Pause
+        OCR1A = PULSE_STOP;
+        _delay_ms(2000);
+    }
+}
+
+```
+
+---
+
+**5. Future Debugging Checklist**
+
+1. **If motor creeps during `PULSE_STOP`:**
+* Adjust `PULSE_STOP` in increments of $\pm 50$ (e.g., `2950` or `3050`) to compensate for internal pot drift.
+
+
+2. **If motor fails to switch directions:**
+* Push `PULSE_CW` lower (down to `1400`) and `PULSE_CCW` higher (up to `4600`) to widen the signal gap.
+
+
+3. **If eXtreme Burner throws "Mismatch at Location":**
+* Disconnect the motor power wire during burning.
+* Verify hardware PWM is used instead of software `_delay` loops to keep binary footprint minimal.

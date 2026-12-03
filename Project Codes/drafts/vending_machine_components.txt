@@ -1,0 +1,57 @@
+Component                                                  | Priority               | Category            
+-----------------------------------------------------------+------------------------+---------------------
+ATmega32A-PU                                               | Essential              | Core MCU            
+ATmega16A-PU                                               | Fallback               | Core MCU            
+40-pin DIP IC socket                                       | Essential              | Core MCU            
+16 MHz crystal                                             | Essential              | Clock/reset         
+22 pF ceramic capacitor                                    | Essential              | Clock/reset         
+10 kOhm resistor                                           | Essential              | Clock/reset         
+Momentary pushbutton                                       | Essential              | Clock/reset         
+100 nF ceramic capacitor                                   | Essential              | Power integrity     
+470-1000 uF electrolytic capacitor                         | Essential              | Power integrity     
+USBasp AVR programmer                                      | Essential              | Programming         
+2x3 ISP header + ribbon adapter                            | Essential              | Programming         
+MFRC522 / RC522 RFID kit                                   | Essential              | Payment/RFID        
+Extra MIFARE 13.56 MHz cards/tags                          | Recommended            | Payment/RFID        
+4-channel 3.3 V/5 V logic level shifter                    | Essential              | Voltage interface   
+TCS3200/TCS230 color sensor module                         | Essential              | Token sensing       
+Opaque sensor shroud/tunnel                                | Essential              | Token sensing       
+IR break-beam emitter/receiver pair                        | Essential              | Drop/token sensing  
+Discrete IR LED + phototransistor receiver set             | Recommended            | Drop/token sensing  
+Slot optointerrupter module                                | Fallback               | Drop/token sensing  
+FC-51/TCRT5000 reflective IR module                        | Avoid unless tested    | Drop/token sensing  
+4x4 matrix keypad                                          | Essential              | User interface      
+20x4 LCD with I2C backpack                                 | Essential              | User interface      
+PCA9685 16-channel PWM servo driver                        | Essential              | Actuation           
+SG90 9 g micro servo                                       | Essential              | Actuation           
+MG90S metal-gear micro servo                               | Recommended upgrade    | Actuation           
+MG996R-class servo                                         | High-torque fallback   | Actuation           
+Servo horns, mounting brackets and extension leads         | Essential              | Actuation           
+ESP8266 NodeMCU V3                                         | Optional               | Telemetry           
+ESP-01/ESP-01S                                             | Compact alternative    | Telemetry           
+USB data cable for NodeMCU                                 | Optional               | Telemetry           
+LM2596 adjustable buck module                              | Essential              | Power               
+XL4015 5 A buck module                                     | Recommended upgrade    | Power               
+12 V 5 A regulated adapter/SMPS                            | Essential              | Power               
+5 V 5 A regulated SMPS                                     | Simpler alternative    | Power               
+Main power switch                                          | Essential              | Power/safety        
+Inline fuse holder + fuse assortment                       | Essential              | Power/safety        
+DC jack / IEC inlet / screw terminals                      | Essential              | Power/safety        
+5 V active buzzer                                          | Recommended            | Indicators          
+5 mm LEDs + 220-330 Ohm resistors                          | Recommended            | Indicators          
+830-point solderless breadboard                            | Essential              | Prototyping         
+Perfboard/stripboard or custom PCB                         | Essential              | Prototyping         
+Jumper wire sets                                           | Essential              | Wiring              
+Hook-up wire assortment                                    | Essential              | Wiring              
+Headers, JST/servo connectors and screw terminals          | Essential              | Wiring              
+3 mm acrylic sheet / cut panels                            | Essential              | Mechanical          
+Helical dispensing spirals                                 | Essential              | Mechanical          
+Shared chute, escrow chute, accept bin and return tray     | Essential              | Mechanical          
+M3 fastener and standoff assortment                        | Essential              | Mechanical          
+Servo shaft couplers/brackets                              | Recommended            | Mechanical          
+Colored test tokens                                        | Essential              | Mechanical          
+Solder, flux, heat-shrink and cable ties                   | Essential              | Assembly            
+Digital multimeter                                         | Essential              | Debug               
+CH340 USB-to-TTL UART adapter                              | Recommended            | Debug               
+8-channel USB logic analyzer                               | Optional               | Debug               
+Representative product samples/weights                     | Essential              | Test loads          

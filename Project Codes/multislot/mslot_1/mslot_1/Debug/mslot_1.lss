@@ -1,0 +1,3471 @@
+
+mslot_1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00001aca  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         000002bc  00800060  00001aca  00001b5e  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000017  0080031c  0080031c  00001e1a  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00001e1a  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00001e4c  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 000001e8  00000000  00000000  00001e88  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00003d23  00000000  00000000  00002070  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000757  00000000  00000000  00005d93  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00001c43  00000000  00000000  000064ea  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000698  00000000  00000000  00008130  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000cdc  00000000  00000000  000087c8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00001b05  00000000  00000000  000094a4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000220  00000000  00000000  0000afa9  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+       0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+       4:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+       8:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+       c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      18:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      24:	0c 94 12 08 	jmp	0x1024	; 0x1024 <__vector_9>
+      28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      48:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+      54:	11 24       	eor	r1, r1
+      56:	1f be       	out	0x3f, r1	; 63
+      58:	cf e5       	ldi	r28, 0x5F	; 95
+      5a:	d8 e0       	ldi	r29, 0x08	; 8
+      5c:	de bf       	out	0x3e, r29	; 62
+      5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+      60:	13 e0       	ldi	r17, 0x03	; 3
+      62:	a0 e6       	ldi	r26, 0x60	; 96
+      64:	b0 e0       	ldi	r27, 0x00	; 0
+      66:	ea ec       	ldi	r30, 0xCA	; 202
+      68:	fa e1       	ldi	r31, 0x1A	; 26
+      6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+      6c:	05 90       	lpm	r0, Z+
+      6e:	0d 92       	st	X+, r0
+      70:	ac 31       	cpi	r26, 0x1C	; 28
+      72:	b1 07       	cpc	r27, r17
+      74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+      76:	23 e0       	ldi	r18, 0x03	; 3
+      78:	ac e1       	ldi	r26, 0x1C	; 28
+      7a:	b3 e0       	ldi	r27, 0x03	; 3
+      7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+      7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+      80:	a3 33       	cpi	r26, 0x33	; 51
+      82:	b2 07       	cpc	r27, r18
+      84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+      86:	0e 94 d1 0a 	call	0x15a2	; 0x15a2 <main>
+      8a:	0c 94 63 0d 	jmp	0x1ac6	; 0x1ac6 <_exit>
+
+0000008e <__bad_interrupt>:
+      8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <_Z8delay_msj>:
+    MIFARE_StopCrypto1();
+    RC522_Write(CommandReg, PCD_Idle);
+    delay_ms(5);
+
+    return RC522_Init();
+}
+      92:	9c 01       	movw	r18, r24
+      94:	21 50       	subi	r18, 0x01	; 1
+      96:	31 09       	sbc	r19, r1
+      98:	89 2b       	or	r24, r25
+      9a:	41 f0       	breq	.+16     	; 0xac <_Z8delay_msj+0x1a>
+      9c:	8f e9       	ldi	r24, 0x9F	; 159
+      9e:	9f e0       	ldi	r25, 0x0F	; 15
+      a0:	01 97       	sbiw	r24, 0x01	; 1
+      a2:	f1 f7       	brne	.-4      	; 0xa0 <_Z8delay_msj+0xe>
+      a4:	00 c0       	rjmp	.+0      	; 0xa6 <_Z8delay_msj+0x14>
+      a6:	00 00       	nop
+      a8:	c9 01       	movw	r24, r18
+      aa:	f3 cf       	rjmp	.-26     	; 0x92 <_Z8delay_msj>
+      ac:	08 95       	ret
+
+000000ae <_Z8TWI_Initv>:
+      ae:	84 b3       	in	r24, 0x14	; 20
+      b0:	8c 7f       	andi	r24, 0xFC	; 252
+      b2:	84 bb       	out	0x14, r24	; 20
+      b4:	85 b3       	in	r24, 0x15	; 21
+      b6:	83 60       	ori	r24, 0x03	; 3
+      b8:	85 bb       	out	0x15, r24	; 21
+      ba:	11 b8       	out	0x01, r1	; 1
+      bc:	88 e4       	ldi	r24, 0x48	; 72
+      be:	80 b9       	out	0x00, r24	; 0
+      c0:	84 e0       	ldi	r24, 0x04	; 4
+      c2:	86 bf       	out	0x36, r24	; 54
+      c4:	08 95       	ret
+
+000000c6 <_Z9TWI_Startv>:
+      c6:	84 ea       	ldi	r24, 0xA4	; 164
+      c8:	86 bf       	out	0x36, r24	; 54
+      ca:	06 b6       	in	r0, 0x36	; 54
+      cc:	07 fe       	sbrs	r0, 7
+      ce:	fd cf       	rjmp	.-6      	; 0xca <_Z9TWI_Startv+0x4>
+      d0:	08 95       	ret
+
+000000d2 <_Z8TWI_Stopv>:
+      d2:	84 e9       	ldi	r24, 0x94	; 148
+      d4:	86 bf       	out	0x36, r24	; 54
+      d6:	81 e0       	ldi	r24, 0x01	; 1
+      d8:	90 e0       	ldi	r25, 0x00	; 0
+      da:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+      de:	08 95       	ret
+
+000000e0 <_Z9TWI_Writeh>:
+      e0:	83 b9       	out	0x03, r24	; 3
+      e2:	84 e8       	ldi	r24, 0x84	; 132
+      e4:	86 bf       	out	0x36, r24	; 54
+      e6:	06 b6       	in	r0, 0x36	; 54
+      e8:	07 fe       	sbrs	r0, 7
+      ea:	fd cf       	rjmp	.-6      	; 0xe6 <_Z9TWI_Writeh+0x6>
+      ec:	08 95       	ret
+
+000000ee <_Z17LCD_ExpanderWriteh>:
+      ee:	cf 93       	push	r28
+      f0:	c8 2f       	mov	r28, r24
+      f2:	0e 94 63 00 	call	0xc6	; 0xc6 <_Z9TWI_Startv>
+      f6:	8e e4       	ldi	r24, 0x4E	; 78
+      f8:	0e 94 70 00 	call	0xe0	; 0xe0 <_Z9TWI_Writeh>
+      fc:	8c 2f       	mov	r24, r28
+      fe:	88 60       	ori	r24, 0x08	; 8
+     100:	0e 94 70 00 	call	0xe0	; 0xe0 <_Z9TWI_Writeh>
+     104:	0e 94 69 00 	call	0xd2	; 0xd2 <_Z8TWI_Stopv>
+     108:	cf 91       	pop	r28
+     10a:	08 95       	ret
+
+0000010c <_Z9LCD_Pulseh>:
+     10c:	cf 93       	push	r28
+     10e:	c8 2f       	mov	r28, r24
+     110:	84 60       	ori	r24, 0x04	; 4
+     112:	0e 94 77 00 	call	0xee	; 0xee <_Z17LCD_ExpanderWriteh>
+     116:	81 e0       	ldi	r24, 0x01	; 1
+     118:	90 e0       	ldi	r25, 0x00	; 0
+     11a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     11e:	8c 2f       	mov	r24, r28
+     120:	8b 7f       	andi	r24, 0xFB	; 251
+     122:	0e 94 77 00 	call	0xee	; 0xee <_Z17LCD_ExpanderWriteh>
+     126:	81 e0       	ldi	r24, 0x01	; 1
+     128:	90 e0       	ldi	r25, 0x00	; 0
+     12a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     12e:	cf 91       	pop	r28
+     130:	08 95       	ret
+
+00000132 <_Z10LCD_Write4h>:
+     132:	cf 93       	push	r28
+     134:	c8 2f       	mov	r28, r24
+     136:	0e 94 77 00 	call	0xee	; 0xee <_Z17LCD_ExpanderWriteh>
+     13a:	8c 2f       	mov	r24, r28
+     13c:	0e 94 86 00 	call	0x10c	; 0x10c <_Z9LCD_Pulseh>
+     140:	cf 91       	pop	r28
+     142:	08 95       	ret
+
+00000144 <_Z8LCD_Sendhh>:
+     144:	1f 93       	push	r17
+     146:	cf 93       	push	r28
+     148:	df 93       	push	r29
+     14a:	16 2f       	mov	r17, r22
+     14c:	98 2f       	mov	r25, r24
+     14e:	90 7f       	andi	r25, 0xF0	; 240
+     150:	20 e1       	ldi	r18, 0x10	; 16
+     152:	82 9f       	mul	r24, r18
+     154:	e0 01       	movw	r28, r0
+     156:	11 24       	eor	r1, r1
+     158:	89 2f       	mov	r24, r25
+     15a:	86 2b       	or	r24, r22
+     15c:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     160:	8c 2f       	mov	r24, r28
+     162:	81 2b       	or	r24, r17
+     164:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     168:	df 91       	pop	r29
+     16a:	cf 91       	pop	r28
+     16c:	1f 91       	pop	r17
+     16e:	08 95       	ret
+
+00000170 <_Z11LCD_Commandh>:
+     170:	60 e0       	ldi	r22, 0x00	; 0
+     172:	0e 94 a2 00 	call	0x144	; 0x144 <_Z8LCD_Sendhh>
+     176:	82 e0       	ldi	r24, 0x02	; 2
+     178:	90 e0       	ldi	r25, 0x00	; 0
+     17a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     17e:	08 95       	ret
+
+00000180 <_Z8LCD_Datah>:
+     180:	61 e0       	ldi	r22, 0x01	; 1
+     182:	0e 94 a2 00 	call	0x144	; 0x144 <_Z8LCD_Sendhh>
+     186:	08 95       	ret
+
+00000188 <_Z8LCD_Initv>:
+     188:	82 e3       	ldi	r24, 0x32	; 50
+     18a:	90 e0       	ldi	r25, 0x00	; 0
+     18c:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     190:	80 e0       	ldi	r24, 0x00	; 0
+     192:	0e 94 77 00 	call	0xee	; 0xee <_Z17LCD_ExpanderWriteh>
+     196:	85 e0       	ldi	r24, 0x05	; 5
+     198:	90 e0       	ldi	r25, 0x00	; 0
+     19a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     19e:	80 e3       	ldi	r24, 0x30	; 48
+     1a0:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     1a4:	85 e0       	ldi	r24, 0x05	; 5
+     1a6:	90 e0       	ldi	r25, 0x00	; 0
+     1a8:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     1ac:	80 e3       	ldi	r24, 0x30	; 48
+     1ae:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     1b2:	81 e0       	ldi	r24, 0x01	; 1
+     1b4:	90 e0       	ldi	r25, 0x00	; 0
+     1b6:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     1ba:	80 e3       	ldi	r24, 0x30	; 48
+     1bc:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     1c0:	81 e0       	ldi	r24, 0x01	; 1
+     1c2:	90 e0       	ldi	r25, 0x00	; 0
+     1c4:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     1c8:	80 e2       	ldi	r24, 0x20	; 32
+     1ca:	0e 94 99 00 	call	0x132	; 0x132 <_Z10LCD_Write4h>
+     1ce:	81 e0       	ldi	r24, 0x01	; 1
+     1d0:	90 e0       	ldi	r25, 0x00	; 0
+     1d2:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     1d6:	88 e2       	ldi	r24, 0x28	; 40
+     1d8:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     1dc:	88 e0       	ldi	r24, 0x08	; 8
+     1de:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     1e2:	81 e0       	ldi	r24, 0x01	; 1
+     1e4:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     1e8:	83 e0       	ldi	r24, 0x03	; 3
+     1ea:	90 e0       	ldi	r25, 0x00	; 0
+     1ec:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     1f0:	86 e0       	ldi	r24, 0x06	; 6
+     1f2:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     1f6:	8c e0       	ldi	r24, 0x0C	; 12
+     1f8:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     1fc:	08 95       	ret
+
+000001fe <_Z9LCD_Clearv>:
+     1fe:	81 e0       	ldi	r24, 0x01	; 1
+     200:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     204:	83 e0       	ldi	r24, 0x03	; 3
+     206:	90 e0       	ldi	r25, 0x00	; 0
+     208:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     20c:	08 95       	ret
+
+0000020e <_Z13LCD_SetCursorhh>:
+     20e:	61 11       	cpse	r22, r1
+     210:	80 5c       	subi	r24, 0xC0	; 192
+     212:	80 68       	ori	r24, 0x80	; 128
+     214:	0e 94 b8 00 	call	0x170	; 0x170 <_Z11LCD_Commandh>
+     218:	08 95       	ret
+
+0000021a <_Z9LCD_PrintPKc>:
+     21a:	cf 93       	push	r28
+     21c:	df 93       	push	r29
+     21e:	ec 01       	movw	r28, r24
+     220:	88 81       	ld	r24, Y
+     222:	88 23       	and	r24, r24
+     224:	21 f0       	breq	.+8      	; 0x22e <_Z9LCD_PrintPKc+0x14>
+     226:	21 96       	adiw	r28, 0x01	; 1
+     228:	0e 94 c0 00 	call	0x180	; 0x180 <_Z8LCD_Datah>
+     22c:	f9 cf       	rjmp	.-14     	; 0x220 <_Z9LCD_PrintPKc+0x6>
+     22e:	df 91       	pop	r29
+     230:	cf 91       	pop	r28
+     232:	08 95       	ret
+
+00000234 <_Z15LCD_PrintNumberj>:
+     234:	1f 93       	push	r17
+     236:	cf 93       	push	r28
+     238:	df 93       	push	r29
+     23a:	00 d0       	rcall	.+0      	; 0x23c <_Z15LCD_PrintNumberj+0x8>
+     23c:	00 d0       	rcall	.+0      	; 0x23e <_Z15LCD_PrintNumberj+0xa>
+     23e:	00 d0       	rcall	.+0      	; 0x240 <_Z15LCD_PrintNumberj+0xc>
+     240:	cd b7       	in	r28, 0x3d	; 61
+     242:	de b7       	in	r29, 0x3e	; 62
+     244:	ac 01       	movw	r20, r24
+     246:	89 2b       	or	r24, r25
+     248:	21 f4       	brne	.+8      	; 0x252 <_Z15LCD_PrintNumberj+0x1e>
+     24a:	80 e3       	ldi	r24, 0x30	; 48
+     24c:	0e 94 c0 00 	call	0x180	; 0x180 <_Z8LCD_Datah>
+     250:	3f c0       	rjmp	.+126    	; 0x2d0 <_Z15LCD_PrintNumberj+0x9c>
+     252:	10 e0       	ldi	r17, 0x00	; 0
+     254:	41 15       	cp	r20, r1
+     256:	51 05       	cpc	r21, r1
+     258:	71 f1       	breq	.+92     	; 0x2b6 <_Z15LCD_PrintNumberj+0x82>
+     25a:	9a 01       	movw	r18, r20
+     25c:	ad ec       	ldi	r26, 0xCD	; 205
+     25e:	bc ec       	ldi	r27, 0xCC	; 204
+     260:	0e 94 54 0d 	call	0x1aa8	; 0x1aa8 <__umulhisi3>
+     264:	96 95       	lsr	r25
+     266:	87 95       	ror	r24
+     268:	96 95       	lsr	r25
+     26a:	87 95       	ror	r24
+     26c:	96 95       	lsr	r25
+     26e:	87 95       	ror	r24
+     270:	9c 01       	movw	r18, r24
+     272:	22 0f       	add	r18, r18
+     274:	33 1f       	adc	r19, r19
+     276:	88 0f       	add	r24, r24
+     278:	99 1f       	adc	r25, r25
+     27a:	88 0f       	add	r24, r24
+     27c:	99 1f       	adc	r25, r25
+     27e:	88 0f       	add	r24, r24
+     280:	99 1f       	adc	r25, r25
+     282:	82 0f       	add	r24, r18
+     284:	93 1f       	adc	r25, r19
+     286:	9a 01       	movw	r18, r20
+     288:	28 1b       	sub	r18, r24
+     28a:	39 0b       	sbc	r19, r25
+     28c:	c9 01       	movw	r24, r18
+     28e:	e1 e0       	ldi	r30, 0x01	; 1
+     290:	f0 e0       	ldi	r31, 0x00	; 0
+     292:	ec 0f       	add	r30, r28
+     294:	fd 1f       	adc	r31, r29
+     296:	e1 0f       	add	r30, r17
+     298:	f1 1d       	adc	r31, r1
+     29a:	80 5d       	subi	r24, 0xD0	; 208
+     29c:	80 83       	st	Z, r24
+     29e:	9a 01       	movw	r18, r20
+     2a0:	0e 94 54 0d 	call	0x1aa8	; 0x1aa8 <__umulhisi3>
+     2a4:	ac 01       	movw	r20, r24
+     2a6:	56 95       	lsr	r21
+     2a8:	47 95       	ror	r20
+     2aa:	56 95       	lsr	r21
+     2ac:	47 95       	ror	r20
+     2ae:	56 95       	lsr	r21
+     2b0:	47 95       	ror	r20
+     2b2:	1f 5f       	subi	r17, 0xFF	; 255
+     2b4:	cf cf       	rjmp	.-98     	; 0x254 <_Z15LCD_PrintNumberj+0x20>
+     2b6:	11 23       	and	r17, r17
+     2b8:	59 f0       	breq	.+22     	; 0x2d0 <_Z15LCD_PrintNumberj+0x9c>
+     2ba:	11 50       	subi	r17, 0x01	; 1
+     2bc:	e1 e0       	ldi	r30, 0x01	; 1
+     2be:	f0 e0       	ldi	r31, 0x00	; 0
+     2c0:	ec 0f       	add	r30, r28
+     2c2:	fd 1f       	adc	r31, r29
+     2c4:	e1 0f       	add	r30, r17
+     2c6:	f1 1d       	adc	r31, r1
+     2c8:	80 81       	ld	r24, Z
+     2ca:	0e 94 c0 00 	call	0x180	; 0x180 <_Z8LCD_Datah>
+     2ce:	f3 cf       	rjmp	.-26     	; 0x2b6 <_Z15LCD_PrintNumberj+0x82>
+     2d0:	26 96       	adiw	r28, 0x06	; 6
+     2d2:	0f b6       	in	r0, 0x3f	; 63
+     2d4:	f8 94       	cli
+     2d6:	de bf       	out	0x3e, r29	; 62
+     2d8:	0f be       	out	0x3f, r0	; 63
+     2da:	cd bf       	out	0x3d, r28	; 61
+     2dc:	df 91       	pop	r29
+     2de:	cf 91       	pop	r28
+     2e0:	1f 91       	pop	r17
+     2e2:	08 95       	ret
+
+000002e4 <_Z8SPI_Initv>:
+     2e4:	87 b3       	in	r24, 0x17	; 23
+     2e6:	80 6b       	ori	r24, 0xB0	; 176
+     2e8:	87 bb       	out	0x17, r24	; 23
+     2ea:	87 b3       	in	r24, 0x17	; 23
+     2ec:	8f 7b       	andi	r24, 0xBF	; 191
+     2ee:	87 bb       	out	0x17, r24	; 23
+     2f0:	88 b3       	in	r24, 0x18	; 24
+     2f2:	80 61       	ori	r24, 0x10	; 16
+     2f4:	88 bb       	out	0x18, r24	; 24
+     2f6:	81 e5       	ldi	r24, 0x51	; 81
+     2f8:	8d b9       	out	0x0d, r24	; 13
+     2fa:	1e b8       	out	0x0e, r1	; 14
+     2fc:	08 95       	ret
+
+000002fe <_Z12SPI_Transferh>:
+     2fe:	8f b9       	out	0x0f, r24	; 15
+     300:	77 9b       	sbis	0x0e, 7	; 14
+     302:	fe cf       	rjmp	.-4      	; 0x300 <_Z12SPI_Transferh+0x2>
+     304:	8f b1       	in	r24, 0x0f	; 15
+     306:	08 95       	ret
+
+00000308 <_Z11RC522_Writehh>:
+     308:	cf 93       	push	r28
+     30a:	c6 2f       	mov	r28, r22
+     30c:	98 b3       	in	r25, 0x18	; 24
+     30e:	9f 7e       	andi	r25, 0xEF	; 239
+     310:	98 bb       	out	0x18, r25	; 24
+     312:	90 e0       	ldi	r25, 0x00	; 0
+     314:	88 0f       	add	r24, r24
+     316:	99 1f       	adc	r25, r25
+     318:	8e 77       	andi	r24, 0x7E	; 126
+     31a:	0e 94 7f 01 	call	0x2fe	; 0x2fe <_Z12SPI_Transferh>
+     31e:	8c 2f       	mov	r24, r28
+     320:	0e 94 7f 01 	call	0x2fe	; 0x2fe <_Z12SPI_Transferh>
+     324:	88 b3       	in	r24, 0x18	; 24
+     326:	80 61       	ori	r24, 0x10	; 16
+     328:	88 bb       	out	0x18, r24	; 24
+     32a:	cf 91       	pop	r28
+     32c:	08 95       	ret
+
+0000032e <_Z10RC522_Readh>:
+     32e:	98 b3       	in	r25, 0x18	; 24
+     330:	9f 7e       	andi	r25, 0xEF	; 239
+     332:	98 bb       	out	0x18, r25	; 24
+     334:	90 e0       	ldi	r25, 0x00	; 0
+     336:	88 0f       	add	r24, r24
+     338:	99 1f       	adc	r25, r25
+     33a:	8e 77       	andi	r24, 0x7E	; 126
+     33c:	80 68       	ori	r24, 0x80	; 128
+     33e:	0e 94 7f 01 	call	0x2fe	; 0x2fe <_Z12SPI_Transferh>
+     342:	80 e0       	ldi	r24, 0x00	; 0
+     344:	0e 94 7f 01 	call	0x2fe	; 0x2fe <_Z12SPI_Transferh>
+     348:	98 b3       	in	r25, 0x18	; 24
+     34a:	90 61       	ori	r25, 0x10	; 16
+     34c:	98 bb       	out	0x18, r25	; 24
+     34e:	08 95       	ret
+
+00000350 <_Z13RC522_SetMaskhh>:
+     350:	cf 93       	push	r28
+     352:	df 93       	push	r29
+     354:	d8 2f       	mov	r29, r24
+     356:	c6 2f       	mov	r28, r22
+     358:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     35c:	68 2f       	mov	r22, r24
+     35e:	6c 2b       	or	r22, r28
+     360:	8d 2f       	mov	r24, r29
+     362:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     366:	df 91       	pop	r29
+     368:	cf 91       	pop	r28
+     36a:	08 95       	ret
+
+0000036c <_Z15RC522_ClearMaskhh>:
+     36c:	cf 93       	push	r28
+     36e:	df 93       	push	r29
+     370:	d8 2f       	mov	r29, r24
+     372:	c6 2f       	mov	r28, r22
+     374:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     378:	c0 95       	com	r28
+     37a:	6c 2f       	mov	r22, r28
+     37c:	68 23       	and	r22, r24
+     37e:	8d 2f       	mov	r24, r29
+     380:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     384:	df 91       	pop	r29
+     386:	cf 91       	pop	r28
+     388:	08 95       	ret
+
+0000038a <_Z15RC522_AntennaOnv>:
+     38a:	84 e1       	ldi	r24, 0x14	; 20
+     38c:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     390:	83 70       	andi	r24, 0x03	; 3
+     392:	83 30       	cpi	r24, 0x03	; 3
+     394:	21 f0       	breq	.+8      	; 0x39e <_Z15RC522_AntennaOnv+0x14>
+     396:	63 e0       	ldi	r22, 0x03	; 3
+     398:	84 e1       	ldi	r24, 0x14	; 20
+     39a:	0e 94 a8 01 	call	0x350	; 0x350 <_Z13RC522_SetMaskhh>
+     39e:	08 95       	ret
+
+000003a0 <_Z9RC522_CRCPhhS_>:
+     3a0:	ef 92       	push	r14
+     3a2:	ff 92       	push	r15
+     3a4:	0f 93       	push	r16
+     3a6:	1f 93       	push	r17
+     3a8:	cf 93       	push	r28
+     3aa:	df 93       	push	r29
+     3ac:	7c 01       	movw	r14, r24
+     3ae:	d6 2f       	mov	r29, r22
+     3b0:	8a 01       	movw	r16, r20
+     3b2:	60 e0       	ldi	r22, 0x00	; 0
+     3b4:	81 e0       	ldi	r24, 0x01	; 1
+     3b6:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     3ba:	64 e0       	ldi	r22, 0x04	; 4
+     3bc:	85 e0       	ldi	r24, 0x05	; 5
+     3be:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     3c2:	60 e8       	ldi	r22, 0x80	; 128
+     3c4:	8a e0       	ldi	r24, 0x0A	; 10
+     3c6:	0e 94 a8 01 	call	0x350	; 0x350 <_Z13RC522_SetMaskhh>
+     3ca:	c0 e0       	ldi	r28, 0x00	; 0
+     3cc:	cd 17       	cp	r28, r29
+     3ce:	48 f4       	brcc	.+18     	; 0x3e2 <_Z9RC522_CRCPhhS_+0x42>
+     3d0:	f7 01       	movw	r30, r14
+     3d2:	ec 0f       	add	r30, r28
+     3d4:	f1 1d       	adc	r31, r1
+     3d6:	60 81       	ld	r22, Z
+     3d8:	89 e0       	ldi	r24, 0x09	; 9
+     3da:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     3de:	cf 5f       	subi	r28, 0xFF	; 255
+     3e0:	f5 cf       	rjmp	.-22     	; 0x3cc <_Z9RC522_CRCPhhS_+0x2c>
+     3e2:	63 e0       	ldi	r22, 0x03	; 3
+     3e4:	81 e0       	ldi	r24, 0x01	; 1
+     3e6:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     3ea:	88 e8       	ldi	r24, 0x88	; 136
+     3ec:	93 e1       	ldi	r25, 0x13	; 19
+     3ee:	ec 01       	movw	r28, r24
+     3f0:	21 97       	sbiw	r28, 0x01	; 1
+     3f2:	89 2b       	or	r24, r25
+     3f4:	e9 f0       	breq	.+58     	; 0x430 <__EEPROM_REGION_LENGTH__+0x30>
+     3f6:	85 e0       	ldi	r24, 0x05	; 5
+     3f8:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     3fc:	82 ff       	sbrs	r24, 2
+     3fe:	10 c0       	rjmp	.+32     	; 0x420 <__EEPROM_REGION_LENGTH__+0x20>
+     400:	60 e0       	ldi	r22, 0x00	; 0
+     402:	81 e0       	ldi	r24, 0x01	; 1
+     404:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     408:	82 e2       	ldi	r24, 0x22	; 34
+     40a:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     40e:	f8 01       	movw	r30, r16
+     410:	80 83       	st	Z, r24
+     412:	81 e2       	ldi	r24, 0x21	; 33
+     414:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     418:	f8 01       	movw	r30, r16
+     41a:	81 83       	std	Z+1, r24	; 0x01
+     41c:	80 e0       	ldi	r24, 0x00	; 0
+     41e:	0d c0       	rjmp	.+26     	; 0x43a <__EEPROM_REGION_LENGTH__+0x3a>
+     420:	8f e8       	ldi	r24, 0x8F	; 143
+     422:	91 e0       	ldi	r25, 0x01	; 1
+     424:	01 97       	sbiw	r24, 0x01	; 1
+     426:	f1 f7       	brne	.-4      	; 0x424 <__EEPROM_REGION_LENGTH__+0x24>
+     428:	00 c0       	rjmp	.+0      	; 0x42a <__EEPROM_REGION_LENGTH__+0x2a>
+     42a:	00 00       	nop
+     42c:	ce 01       	movw	r24, r28
+     42e:	df cf       	rjmp	.-66     	; 0x3ee <_Z9RC522_CRCPhhS_+0x4e>
+     430:	60 e0       	ldi	r22, 0x00	; 0
+     432:	81 e0       	ldi	r24, 0x01	; 1
+     434:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     438:	82 e0       	ldi	r24, 0x02	; 2
+     43a:	df 91       	pop	r29
+     43c:	cf 91       	pop	r28
+     43e:	1f 91       	pop	r17
+     440:	0f 91       	pop	r16
+     442:	ff 90       	pop	r15
+     444:	ef 90       	pop	r14
+     446:	08 95       	ret
+
+00000448 <_Z16RC522_TransceivePhhS_S_hS_>:
+     448:	8f 92       	push	r8
+     44a:	9f 92       	push	r9
+     44c:	af 92       	push	r10
+     44e:	bf 92       	push	r11
+     450:	cf 92       	push	r12
+     452:	df 92       	push	r13
+     454:	ef 92       	push	r14
+     456:	ff 92       	push	r15
+     458:	0f 93       	push	r16
+     45a:	1f 93       	push	r17
+     45c:	cf 93       	push	r28
+     45e:	df 93       	push	r29
+     460:	4c 01       	movw	r8, r24
+     462:	16 2f       	mov	r17, r22
+     464:	6a 01       	movw	r12, r20
+     466:	59 01       	movw	r10, r18
+     468:	f7 01       	movw	r30, r14
+     46a:	10 82       	st	Z, r1
+     46c:	60 e0       	ldi	r22, 0x00	; 0
+     46e:	81 e0       	ldi	r24, 0x01	; 1
+     470:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     474:	6f e7       	ldi	r22, 0x7F	; 127
+     476:	84 e0       	ldi	r24, 0x04	; 4
+     478:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     47c:	60 e8       	ldi	r22, 0x80	; 128
+     47e:	8a e0       	ldi	r24, 0x0A	; 10
+     480:	0e 94 a8 01 	call	0x350	; 0x350 <_Z13RC522_SetMaskhh>
+     484:	d0 e0       	ldi	r29, 0x00	; 0
+     486:	d1 17       	cp	r29, r17
+     488:	48 f4       	brcc	.+18     	; 0x49c <_Z16RC522_TransceivePhhS_S_hS_+0x54>
+     48a:	f4 01       	movw	r30, r8
+     48c:	ed 0f       	add	r30, r29
+     48e:	f1 1d       	adc	r31, r1
+     490:	60 81       	ld	r22, Z
+     492:	89 e0       	ldi	r24, 0x09	; 9
+     494:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     498:	df 5f       	subi	r29, 0xFF	; 255
+     49a:	f5 cf       	rjmp	.-22     	; 0x486 <_Z16RC522_TransceivePhhS_S_hS_+0x3e>
+     49c:	60 2f       	mov	r22, r16
+     49e:	67 70       	andi	r22, 0x07	; 7
+     4a0:	8d e0       	ldi	r24, 0x0D	; 13
+     4a2:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     4a6:	6c e0       	ldi	r22, 0x0C	; 12
+     4a8:	81 e0       	ldi	r24, 0x01	; 1
+     4aa:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     4ae:	60 e8       	ldi	r22, 0x80	; 128
+     4b0:	8d e0       	ldi	r24, 0x0D	; 13
+     4b2:	0e 94 a8 01 	call	0x350	; 0x350 <_Z13RC522_SetMaskhh>
+     4b6:	80 e2       	ldi	r24, 0x20	; 32
+     4b8:	9e e4       	ldi	r25, 0x4E	; 78
+     4ba:	4c 01       	movw	r8, r24
+     4bc:	f1 e0       	ldi	r31, 0x01	; 1
+     4be:	8f 1a       	sub	r8, r31
+     4c0:	91 08       	sbc	r9, r1
+     4c2:	89 2b       	or	r24, r25
+     4c4:	b1 f0       	breq	.+44     	; 0x4f2 <_Z16RC522_TransceivePhhS_S_hS_+0xaa>
+     4c6:	84 e0       	ldi	r24, 0x04	; 4
+     4c8:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     4cc:	c8 2f       	mov	r28, r24
+     4ce:	80 73       	andi	r24, 0x30	; 48
+     4d0:	81 f4       	brne	.+32     	; 0x4f2 <_Z16RC522_TransceivePhhS_S_hS_+0xaa>
+     4d2:	c0 ff       	sbrs	r28, 0
+     4d4:	06 c0       	rjmp	.+12     	; 0x4e2 <_Z16RC522_TransceivePhhS_S_hS_+0x9a>
+     4d6:	60 e8       	ldi	r22, 0x80	; 128
+     4d8:	8d e0       	ldi	r24, 0x0D	; 13
+     4da:	0e 94 b6 01 	call	0x36c	; 0x36c <_Z15RC522_ClearMaskhh>
+     4de:	82 e0       	ldi	r24, 0x02	; 2
+     4e0:	3b c0       	rjmp	.+118    	; 0x558 <_Z16RC522_TransceivePhhS_S_hS_+0x110>
+     4e2:	8f e8       	ldi	r24, 0x8F	; 143
+     4e4:	91 e0       	ldi	r25, 0x01	; 1
+     4e6:	01 97       	sbiw	r24, 0x01	; 1
+     4e8:	f1 f7       	brne	.-4      	; 0x4e6 <_Z16RC522_TransceivePhhS_S_hS_+0x9e>
+     4ea:	00 c0       	rjmp	.+0      	; 0x4ec <_Z16RC522_TransceivePhhS_S_hS_+0xa4>
+     4ec:	00 00       	nop
+     4ee:	c4 01       	movw	r24, r8
+     4f0:	e4 cf       	rjmp	.-56     	; 0x4ba <_Z16RC522_TransceivePhhS_S_hS_+0x72>
+     4f2:	60 e8       	ldi	r22, 0x80	; 128
+     4f4:	8d e0       	ldi	r24, 0x0D	; 13
+     4f6:	0e 94 b6 01 	call	0x36c	; 0x36c <_Z15RC522_ClearMaskhh>
+     4fa:	c0 73       	andi	r28, 0x30	; 48
+     4fc:	41 f1       	breq	.+80     	; 0x54e <_Z16RC522_TransceivePhhS_S_hS_+0x106>
+     4fe:	86 e0       	ldi	r24, 0x06	; 6
+     500:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     504:	d8 2f       	mov	r29, r24
+     506:	83 71       	andi	r24, 0x13	; 19
+     508:	21 f5       	brne	.+72     	; 0x552 <_Z16RC522_TransceivePhhS_S_hS_+0x10a>
+     50a:	8a e0       	ldi	r24, 0x0A	; 10
+     50c:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     510:	18 2f       	mov	r17, r24
+     512:	f5 01       	movw	r30, r10
+     514:	80 81       	ld	r24, Z
+     516:	81 17       	cp	r24, r17
+     518:	f0 f0       	brcs	.+60     	; 0x556 <_Z16RC522_TransceivePhhS_S_hS_+0x10e>
+     51a:	10 83       	st	Z, r17
+     51c:	8c e0       	ldi	r24, 0x0C	; 12
+     51e:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     522:	87 70       	andi	r24, 0x07	; 7
+     524:	f7 01       	movw	r30, r14
+     526:	80 83       	st	Z, r24
+     528:	c0 e0       	ldi	r28, 0x00	; 0
+     52a:	c1 17       	cp	r28, r17
+     52c:	50 f4       	brcc	.+20     	; 0x542 <_Z16RC522_TransceivePhhS_S_hS_+0xfa>
+     52e:	76 01       	movw	r14, r12
+     530:	ec 0e       	add	r14, r28
+     532:	f1 1c       	adc	r15, r1
+     534:	89 e0       	ldi	r24, 0x09	; 9
+     536:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     53a:	f7 01       	movw	r30, r14
+     53c:	80 83       	st	Z, r24
+     53e:	cf 5f       	subi	r28, 0xFF	; 255
+     540:	f4 cf       	rjmp	.-24     	; 0x52a <_Z16RC522_TransceivePhhS_S_hS_+0xe2>
+     542:	8d 2f       	mov	r24, r29
+     544:	88 70       	andi	r24, 0x08	; 8
+     546:	d3 ff       	sbrs	r29, 3
+     548:	07 c0       	rjmp	.+14     	; 0x558 <_Z16RC522_TransceivePhhS_S_hS_+0x110>
+     54a:	83 e0       	ldi	r24, 0x03	; 3
+     54c:	05 c0       	rjmp	.+10     	; 0x558 <_Z16RC522_TransceivePhhS_S_hS_+0x110>
+     54e:	82 e0       	ldi	r24, 0x02	; 2
+     550:	03 c0       	rjmp	.+6      	; 0x558 <_Z16RC522_TransceivePhhS_S_hS_+0x110>
+     552:	81 e0       	ldi	r24, 0x01	; 1
+     554:	01 c0       	rjmp	.+2      	; 0x558 <_Z16RC522_TransceivePhhS_S_hS_+0x110>
+     556:	84 e0       	ldi	r24, 0x04	; 4
+     558:	df 91       	pop	r29
+     55a:	cf 91       	pop	r28
+     55c:	1f 91       	pop	r17
+     55e:	0f 91       	pop	r16
+     560:	ff 90       	pop	r15
+     562:	ef 90       	pop	r14
+     564:	df 90       	pop	r13
+     566:	cf 90       	pop	r12
+     568:	bf 90       	pop	r11
+     56a:	af 90       	pop	r10
+     56c:	9f 90       	pop	r9
+     56e:	8f 90       	pop	r8
+     570:	08 95       	ret
+
+00000572 <_Z10RC522_Initv>:
+     572:	cf 93       	push	r28
+     574:	81 b3       	in	r24, 0x11	; 17
+     576:	84 60       	ori	r24, 0x04	; 4
+     578:	81 bb       	out	0x11, r24	; 17
+     57a:	82 b3       	in	r24, 0x12	; 18
+     57c:	8b 7f       	andi	r24, 0xFB	; 251
+     57e:	82 bb       	out	0x12, r24	; 18
+     580:	82 e3       	ldi	r24, 0x32	; 50
+     582:	90 e0       	ldi	r25, 0x00	; 0
+     584:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     588:	82 b3       	in	r24, 0x12	; 18
+     58a:	84 60       	ori	r24, 0x04	; 4
+     58c:	82 bb       	out	0x12, r24	; 18
+     58e:	82 e3       	ldi	r24, 0x32	; 50
+     590:	90 e0       	ldi	r25, 0x00	; 0
+     592:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     596:	6f e0       	ldi	r22, 0x0F	; 15
+     598:	81 e0       	ldi	r24, 0x01	; 1
+     59a:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     59e:	82 e3       	ldi	r24, 0x32	; 50
+     5a0:	90 e0       	ldi	r25, 0x00	; 0
+     5a2:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     5a6:	c0 e0       	ldi	r28, 0x00	; 0
+     5a8:	c3 30       	cpi	r28, 0x03	; 3
+     5aa:	58 f4       	brcc	.+22     	; 0x5c2 <_Z10RC522_Initv+0x50>
+     5ac:	81 e0       	ldi	r24, 0x01	; 1
+     5ae:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     5b2:	84 ff       	sbrs	r24, 4
+     5b4:	06 c0       	rjmp	.+12     	; 0x5c2 <_Z10RC522_Initv+0x50>
+     5b6:	82 e3       	ldi	r24, 0x32	; 50
+     5b8:	90 e0       	ldi	r25, 0x00	; 0
+     5ba:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     5be:	cf 5f       	subi	r28, 0xFF	; 255
+     5c0:	f3 cf       	rjmp	.-26     	; 0x5a8 <_Z10RC522_Initv+0x36>
+     5c2:	87 e3       	ldi	r24, 0x37	; 55
+     5c4:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     5c8:	81 50       	subi	r24, 0x01	; 1
+     5ca:	8e 3f       	cpi	r24, 0xFE	; 254
+     5cc:	08 f0       	brcs	.+2      	; 0x5d0 <_Z10RC522_Initv+0x5e>
+     5ce:	44 c0       	rjmp	.+136    	; 0x658 <_Z10RC522_Initv+0xe6>
+     5d0:	60 e0       	ldi	r22, 0x00	; 0
+     5d2:	82 e1       	ldi	r24, 0x12	; 18
+     5d4:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     5d8:	60 e0       	ldi	r22, 0x00	; 0
+     5da:	83 e1       	ldi	r24, 0x13	; 19
+     5dc:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     5e0:	66 e2       	ldi	r22, 0x26	; 38
+     5e2:	84 e2       	ldi	r24, 0x24	; 36
+     5e4:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     5e8:	60 e8       	ldi	r22, 0x80	; 128
+     5ea:	8a e2       	ldi	r24, 0x2A	; 42
+     5ec:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     5f0:	69 ea       	ldi	r22, 0xA9	; 169
+     5f2:	8b e2       	ldi	r24, 0x2B	; 43
+     5f4:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     5f8:	63 e0       	ldi	r22, 0x03	; 3
+     5fa:	8c e2       	ldi	r24, 0x2C	; 44
+     5fc:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     600:	68 ee       	ldi	r22, 0xE8	; 232
+     602:	8d e2       	ldi	r24, 0x2D	; 45
+     604:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     608:	60 e4       	ldi	r22, 0x40	; 64
+     60a:	85 e1       	ldi	r24, 0x15	; 21
+     60c:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     610:	6d e3       	ldi	r22, 0x3D	; 61
+     612:	81 e1       	ldi	r24, 0x11	; 17
+     614:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     618:	68 e4       	ldi	r22, 0x48	; 72
+     61a:	86 e2       	ldi	r24, 0x26	; 38
+     61c:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     620:	60 e0       	ldi	r22, 0x00	; 0
+     622:	81 e0       	ldi	r24, 0x01	; 1
+     624:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     628:	6f e7       	ldi	r22, 0x7F	; 127
+     62a:	84 e0       	ldi	r24, 0x04	; 4
+     62c:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     630:	60 e8       	ldi	r22, 0x80	; 128
+     632:	8a e0       	ldi	r24, 0x0A	; 10
+     634:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     638:	60 e0       	ldi	r22, 0x00	; 0
+     63a:	8d e0       	ldi	r24, 0x0D	; 13
+     63c:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     640:	60 e8       	ldi	r22, 0x80	; 128
+     642:	8e e0       	ldi	r24, 0x0E	; 14
+     644:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     648:	0e 94 c5 01 	call	0x38a	; 0x38a <_Z15RC522_AntennaOnv>
+     64c:	85 e0       	ldi	r24, 0x05	; 5
+     64e:	90 e0       	ldi	r25, 0x00	; 0
+     650:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     654:	80 e0       	ldi	r24, 0x00	; 0
+     656:	01 c0       	rjmp	.+2      	; 0x65a <_Z10RC522_Initv+0xe8>
+     658:	81 e0       	ldi	r24, 0x01	; 1
+     65a:	cf 91       	pop	r28
+     65c:	08 95       	ret
+
+0000065e <_Z12RFID_Requestv>:
+     65e:	ef 92       	push	r14
+     660:	ff 92       	push	r15
+     662:	0f 93       	push	r16
+     664:	cf 93       	push	r28
+     666:	df 93       	push	r29
+     668:	cd b7       	in	r28, 0x3d	; 61
+     66a:	de b7       	in	r29, 0x3e	; 62
+     66c:	27 97       	sbiw	r28, 0x07	; 7
+     66e:	0f b6       	in	r0, 0x3f	; 63
+     670:	f8 94       	cli
+     672:	de bf       	out	0x3e, r29	; 62
+     674:	0f be       	out	0x3f, r0	; 63
+     676:	cd bf       	out	0x3d, r28	; 61
+     678:	86 e2       	ldi	r24, 0x26	; 38
+     67a:	89 83       	std	Y+1, r24	; 0x01
+     67c:	84 e0       	ldi	r24, 0x04	; 4
+     67e:	8e 83       	std	Y+6, r24	; 0x06
+     680:	60 e8       	ldi	r22, 0x80	; 128
+     682:	8e e0       	ldi	r24, 0x0E	; 14
+     684:	0e 94 b6 01 	call	0x36c	; 0x36c <_Z15RC522_ClearMaskhh>
+     688:	ce 01       	movw	r24, r28
+     68a:	07 96       	adiw	r24, 0x07	; 7
+     68c:	7c 01       	movw	r14, r24
+     68e:	07 e0       	ldi	r16, 0x07	; 7
+     690:	9e 01       	movw	r18, r28
+     692:	2a 5f       	subi	r18, 0xFA	; 250
+     694:	3f 4f       	sbci	r19, 0xFF	; 255
+     696:	ae 01       	movw	r20, r28
+     698:	4e 5f       	subi	r20, 0xFE	; 254
+     69a:	5f 4f       	sbci	r21, 0xFF	; 255
+     69c:	61 e0       	ldi	r22, 0x01	; 1
+     69e:	06 97       	sbiw	r24, 0x06	; 6
+     6a0:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     6a4:	81 11       	cpse	r24, r1
+     6a6:	08 c0       	rjmp	.+16     	; 0x6b8 <_Z12RFID_Requestv+0x5a>
+     6a8:	8e 81       	ldd	r24, Y+6	; 0x06
+     6aa:	82 30       	cpi	r24, 0x02	; 2
+     6ac:	39 f4       	brne	.+14     	; 0x6bc <_Z12RFID_Requestv+0x5e>
+     6ae:	8f 81       	ldd	r24, Y+7	; 0x07
+     6b0:	88 23       	and	r24, r24
+     6b2:	29 f0       	breq	.+10     	; 0x6be <_Z12RFID_Requestv+0x60>
+     6b4:	81 e0       	ldi	r24, 0x01	; 1
+     6b6:	03 c0       	rjmp	.+6      	; 0x6be <_Z12RFID_Requestv+0x60>
+     6b8:	81 e0       	ldi	r24, 0x01	; 1
+     6ba:	01 c0       	rjmp	.+2      	; 0x6be <_Z12RFID_Requestv+0x60>
+     6bc:	81 e0       	ldi	r24, 0x01	; 1
+     6be:	27 96       	adiw	r28, 0x07	; 7
+     6c0:	0f b6       	in	r0, 0x3f	; 63
+     6c2:	f8 94       	cli
+     6c4:	de bf       	out	0x3e, r29	; 62
+     6c6:	0f be       	out	0x3f, r0	; 63
+     6c8:	cd bf       	out	0x3d, r28	; 61
+     6ca:	df 91       	pop	r29
+     6cc:	cf 91       	pop	r28
+     6ce:	0f 91       	pop	r16
+     6d0:	ff 90       	pop	r15
+     6d2:	ef 90       	pop	r14
+     6d4:	08 95       	ret
+
+000006d6 <_Z12RFID_ReadUIDv>:
+     6d6:	ef 92       	push	r14
+     6d8:	ff 92       	push	r15
+     6da:	0f 93       	push	r16
+     6dc:	cf 93       	push	r28
+     6de:	df 93       	push	r29
+     6e0:	cd b7       	in	r28, 0x3d	; 61
+     6e2:	de b7       	in	r29, 0x3e	; 62
+     6e4:	a3 97       	sbiw	r28, 0x23	; 35
+     6e6:	0f b6       	in	r0, 0x3f	; 63
+     6e8:	f8 94       	cli
+     6ea:	de bf       	out	0x3e, r29	; 62
+     6ec:	0f be       	out	0x3f, r0	; 63
+     6ee:	cd bf       	out	0x3d, r28	; 61
+     6f0:	83 e9       	ldi	r24, 0x93	; 147
+     6f2:	89 83       	std	Y+1, r24	; 0x01
+     6f4:	80 e2       	ldi	r24, 0x20	; 32
+     6f6:	8a 83       	std	Y+2, r24	; 0x02
+     6f8:	82 e1       	ldi	r24, 0x12	; 18
+     6fa:	8d 8b       	std	Y+21, r24	; 0x15
+     6fc:	60 e8       	ldi	r22, 0x80	; 128
+     6fe:	8e e0       	ldi	r24, 0x0E	; 14
+     700:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     704:	60 e0       	ldi	r22, 0x00	; 0
+     706:	8d e0       	ldi	r24, 0x0D	; 13
+     708:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     70c:	ae 01       	movw	r20, r28
+     70e:	4a 5e       	subi	r20, 0xEA	; 234
+     710:	5f 4f       	sbci	r21, 0xFF	; 255
+     712:	7a 01       	movw	r14, r20
+     714:	00 e0       	ldi	r16, 0x00	; 0
+     716:	9e 01       	movw	r18, r28
+     718:	2b 5e       	subi	r18, 0xEB	; 235
+     71a:	3f 4f       	sbci	r19, 0xFF	; 255
+     71c:	43 51       	subi	r20, 0x13	; 19
+     71e:	51 09       	sbc	r21, r1
+     720:	62 e0       	ldi	r22, 0x02	; 2
+     722:	ce 01       	movw	r24, r28
+     724:	01 96       	adiw	r24, 0x01	; 1
+     726:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     72a:	81 11       	cpse	r24, r1
+     72c:	7f c0       	rjmp	.+254    	; 0x82c <__DATA_REGION_LENGTH__+0x2c>
+     72e:	8d 89       	ldd	r24, Y+21	; 0x15
+     730:	85 30       	cpi	r24, 0x05	; 5
+     732:	09 f0       	breq	.+2      	; 0x736 <_Z12RFID_ReadUIDv+0x60>
+     734:	7d c0       	rjmp	.+250    	; 0x830 <__DATA_REGION_LENGTH__+0x30>
+     736:	8e 89       	ldd	r24, Y+22	; 0x16
+     738:	81 11       	cpse	r24, r1
+     73a:	7c c0       	rjmp	.+248    	; 0x834 <__DATA_REGION_LENGTH__+0x34>
+     73c:	3b 81       	ldd	r19, Y+3	; 0x03
+     73e:	8c 81       	ldd	r24, Y+4	; 0x04
+     740:	2d 81       	ldd	r18, Y+5	; 0x05
+     742:	9e 81       	ldd	r25, Y+6	; 0x06
+     744:	83 27       	eor	r24, r19
+     746:	82 27       	eor	r24, r18
+     748:	89 27       	eor	r24, r25
+     74a:	9f 81       	ldd	r25, Y+7	; 0x07
+     74c:	89 13       	cpse	r24, r25
+     74e:	74 c0       	rjmp	.+232    	; 0x838 <__DATA_REGION_LENGTH__+0x38>
+     750:	20 e0       	ldi	r18, 0x00	; 0
+     752:	24 30       	cpi	r18, 0x04	; 4
+     754:	78 f4       	brcc	.+30     	; 0x774 <_Z12RFID_ReadUIDv+0x9e>
+     756:	82 2f       	mov	r24, r18
+     758:	90 e0       	ldi	r25, 0x00	; 0
+     75a:	e3 e0       	ldi	r30, 0x03	; 3
+     75c:	f0 e0       	ldi	r31, 0x00	; 0
+     75e:	ec 0f       	add	r30, r28
+     760:	fd 1f       	adc	r31, r29
+     762:	e8 0f       	add	r30, r24
+     764:	f9 1f       	adc	r31, r25
+     766:	30 81       	ld	r19, Z
+     768:	fc 01       	movw	r30, r24
+     76a:	e1 5d       	subi	r30, 0xD1	; 209
+     76c:	fc 4f       	sbci	r31, 0xFC	; 252
+     76e:	30 83       	st	Z, r19
+     770:	2f 5f       	subi	r18, 0xFF	; 255
+     772:	ef cf       	rjmp	.-34     	; 0x752 <_Z12RFID_ReadUIDv+0x7c>
+     774:	83 e9       	ldi	r24, 0x93	; 147
+     776:	8f 8b       	std	Y+23, r24	; 0x17
+     778:	80 e7       	ldi	r24, 0x70	; 112
+     77a:	88 8f       	std	Y+24, r24	; 0x18
+     77c:	20 e0       	ldi	r18, 0x00	; 0
+     77e:	25 30       	cpi	r18, 0x05	; 5
+     780:	a0 f4       	brcc	.+40     	; 0x7aa <_Z12RFID_ReadUIDv+0xd4>
+     782:	82 2f       	mov	r24, r18
+     784:	90 e0       	ldi	r25, 0x00	; 0
+     786:	fc 01       	movw	r30, r24
+     788:	32 96       	adiw	r30, 0x02	; 2
+     78a:	a3 e0       	ldi	r26, 0x03	; 3
+     78c:	b0 e0       	ldi	r27, 0x00	; 0
+     78e:	ac 0f       	add	r26, r28
+     790:	bd 1f       	adc	r27, r29
+     792:	a8 0f       	add	r26, r24
+     794:	b9 1f       	adc	r27, r25
+     796:	8c 91       	ld	r24, X
+     798:	47 e1       	ldi	r20, 0x17	; 23
+     79a:	50 e0       	ldi	r21, 0x00	; 0
+     79c:	4c 0f       	add	r20, r28
+     79e:	5d 1f       	adc	r21, r29
+     7a0:	e4 0f       	add	r30, r20
+     7a2:	f5 1f       	adc	r31, r21
+     7a4:	80 83       	st	Z, r24
+     7a6:	2f 5f       	subi	r18, 0xFF	; 255
+     7a8:	ea cf       	rjmp	.-44     	; 0x77e <_Z12RFID_ReadUIDv+0xa8>
+     7aa:	ae 01       	movw	r20, r28
+     7ac:	40 5e       	subi	r20, 0xE0	; 224
+     7ae:	5f 4f       	sbci	r21, 0xFF	; 255
+     7b0:	67 e0       	ldi	r22, 0x07	; 7
+     7b2:	ce 01       	movw	r24, r28
+     7b4:	47 96       	adiw	r24, 0x17	; 23
+     7b6:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     7ba:	81 11       	cpse	r24, r1
+     7bc:	3f c0       	rjmp	.+126    	; 0x83c <__DATA_REGION_LENGTH__+0x3c>
+     7be:	88 a1       	ldd	r24, Y+32	; 0x20
+     7c0:	8e 8f       	std	Y+30, r24	; 0x1e
+     7c2:	89 a1       	ldd	r24, Y+33	; 0x21
+     7c4:	8f 8f       	std	Y+31, r24	; 0x1f
+     7c6:	82 e1       	ldi	r24, 0x12	; 18
+     7c8:	8d 8b       	std	Y+21, r24	; 0x15
+     7ca:	ce 01       	movw	r24, r28
+     7cc:	46 96       	adiw	r24, 0x16	; 22
+     7ce:	7c 01       	movw	r14, r24
+     7d0:	00 e0       	ldi	r16, 0x00	; 0
+     7d2:	9e 01       	movw	r18, r28
+     7d4:	2b 5e       	subi	r18, 0xEB	; 235
+     7d6:	3f 4f       	sbci	r19, 0xFF	; 255
+     7d8:	ae 01       	movw	r20, r28
+     7da:	4d 5f       	subi	r20, 0xFD	; 253
+     7dc:	5f 4f       	sbci	r21, 0xFF	; 255
+     7de:	69 e0       	ldi	r22, 0x09	; 9
+     7e0:	01 96       	adiw	r24, 0x01	; 1
+     7e2:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     7e6:	81 11       	cpse	r24, r1
+     7e8:	2b c0       	rjmp	.+86     	; 0x840 <__DATA_REGION_LENGTH__+0x40>
+     7ea:	8d 89       	ldd	r24, Y+21	; 0x15
+     7ec:	83 30       	cpi	r24, 0x03	; 3
+     7ee:	51 f5       	brne	.+84     	; 0x844 <__DATA_REGION_LENGTH__+0x44>
+     7f0:	8e 89       	ldd	r24, Y+22	; 0x16
+     7f2:	81 11       	cpse	r24, r1
+     7f4:	29 c0       	rjmp	.+82     	; 0x848 <__DATA_REGION_LENGTH__+0x48>
+     7f6:	ae 01       	movw	r20, r28
+     7f8:	4e 5d       	subi	r20, 0xDE	; 222
+     7fa:	5f 4f       	sbci	r21, 0xFF	; 255
+     7fc:	61 e0       	ldi	r22, 0x01	; 1
+     7fe:	ce 01       	movw	r24, r28
+     800:	03 96       	adiw	r24, 0x03	; 3
+     802:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     806:	81 11       	cpse	r24, r1
+     808:	0f c0       	rjmp	.+30     	; 0x828 <__DATA_REGION_LENGTH__+0x28>
+     80a:	9c 81       	ldd	r25, Y+4	; 0x04
+     80c:	8a a1       	ldd	r24, Y+34	; 0x22
+     80e:	98 13       	cpse	r25, r24
+     810:	0b c0       	rjmp	.+22     	; 0x828 <__DATA_REGION_LENGTH__+0x28>
+     812:	9d 81       	ldd	r25, Y+5	; 0x05
+     814:	8b a1       	ldd	r24, Y+35	; 0x23
+     816:	98 13       	cpse	r25, r24
+     818:	07 c0       	rjmp	.+14     	; 0x828 <__DATA_REGION_LENGTH__+0x28>
+     81a:	9b 81       	ldd	r25, Y+3	; 0x03
+     81c:	89 2f       	mov	r24, r25
+     81e:	84 70       	andi	r24, 0x04	; 4
+     820:	92 ff       	sbrs	r25, 2
+     822:	13 c0       	rjmp	.+38     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     824:	81 e0       	ldi	r24, 0x01	; 1
+     826:	11 c0       	rjmp	.+34     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     828:	81 e0       	ldi	r24, 0x01	; 1
+     82a:	0f c0       	rjmp	.+30     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     82c:	81 e0       	ldi	r24, 0x01	; 1
+     82e:	0d c0       	rjmp	.+26     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     830:	81 e0       	ldi	r24, 0x01	; 1
+     832:	0b c0       	rjmp	.+22     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     834:	81 e0       	ldi	r24, 0x01	; 1
+     836:	09 c0       	rjmp	.+18     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     838:	81 e0       	ldi	r24, 0x01	; 1
+     83a:	07 c0       	rjmp	.+14     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     83c:	81 e0       	ldi	r24, 0x01	; 1
+     83e:	05 c0       	rjmp	.+10     	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     840:	81 e0       	ldi	r24, 0x01	; 1
+     842:	03 c0       	rjmp	.+6      	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     844:	81 e0       	ldi	r24, 0x01	; 1
+     846:	01 c0       	rjmp	.+2      	; 0x84a <__DATA_REGION_LENGTH__+0x4a>
+     848:	81 e0       	ldi	r24, 0x01	; 1
+     84a:	a3 96       	adiw	r28, 0x23	; 35
+     84c:	0f b6       	in	r0, 0x3f	; 63
+     84e:	f8 94       	cli
+     850:	de bf       	out	0x3e, r29	; 62
+     852:	0f be       	out	0x3f, r0	; 63
+     854:	cd bf       	out	0x3d, r28	; 61
+     856:	df 91       	pop	r29
+     858:	cf 91       	pop	r28
+     85a:	0f 91       	pop	r16
+     85c:	ff 90       	pop	r15
+     85e:	ef 90       	pop	r14
+     860:	08 95       	ret
+
+00000862 <_Z19MIFARE_Authenticateh>:
+     862:	ef 92       	push	r14
+     864:	ff 92       	push	r15
+     866:	0f 93       	push	r16
+     868:	1f 93       	push	r17
+     86a:	cf 93       	push	r28
+     86c:	df 93       	push	r29
+     86e:	cd b7       	in	r28, 0x3d	; 61
+     870:	de b7       	in	r29, 0x3e	; 62
+     872:	2c 97       	sbiw	r28, 0x0c	; 12
+     874:	0f b6       	in	r0, 0x3f	; 63
+     876:	f8 94       	cli
+     878:	de bf       	out	0x3e, r29	; 62
+     87a:	0f be       	out	0x3f, r0	; 63
+     87c:	cd bf       	out	0x3d, r28	; 61
+     87e:	90 e6       	ldi	r25, 0x60	; 96
+     880:	99 83       	std	Y+1, r25	; 0x01
+     882:	8a 83       	std	Y+2, r24	; 0x02
+     884:	20 e0       	ldi	r18, 0x00	; 0
+     886:	26 30       	cpi	r18, 0x06	; 6
+     888:	88 f4       	brcc	.+34     	; 0x8ac <_Z19MIFARE_Authenticateh+0x4a>
+     88a:	82 2f       	mov	r24, r18
+     88c:	90 e0       	ldi	r25, 0x00	; 0
+     88e:	fc 01       	movw	r30, r24
+     890:	32 96       	adiw	r30, 0x02	; 2
+     892:	dc 01       	movw	r26, r24
+     894:	aa 5e       	subi	r26, 0xEA	; 234
+     896:	bc 4f       	sbci	r27, 0xFC	; 252
+     898:	8c 91       	ld	r24, X
+     89a:	41 e0       	ldi	r20, 0x01	; 1
+     89c:	50 e0       	ldi	r21, 0x00	; 0
+     89e:	4c 0f       	add	r20, r28
+     8a0:	5d 1f       	adc	r21, r29
+     8a2:	e4 0f       	add	r30, r20
+     8a4:	f5 1f       	adc	r31, r21
+     8a6:	80 83       	st	Z, r24
+     8a8:	2f 5f       	subi	r18, 0xFF	; 255
+     8aa:	ed cf       	rjmp	.-38     	; 0x886 <_Z19MIFARE_Authenticateh+0x24>
+     8ac:	20 e0       	ldi	r18, 0x00	; 0
+     8ae:	24 30       	cpi	r18, 0x04	; 4
+     8b0:	88 f4       	brcc	.+34     	; 0x8d4 <_Z19MIFARE_Authenticateh+0x72>
+     8b2:	82 2f       	mov	r24, r18
+     8b4:	90 e0       	ldi	r25, 0x00	; 0
+     8b6:	fc 01       	movw	r30, r24
+     8b8:	38 96       	adiw	r30, 0x08	; 8
+     8ba:	dc 01       	movw	r26, r24
+     8bc:	a1 5d       	subi	r26, 0xD1	; 209
+     8be:	bc 4f       	sbci	r27, 0xFC	; 252
+     8c0:	8c 91       	ld	r24, X
+     8c2:	41 e0       	ldi	r20, 0x01	; 1
+     8c4:	50 e0       	ldi	r21, 0x00	; 0
+     8c6:	4c 0f       	add	r20, r28
+     8c8:	5d 1f       	adc	r21, r29
+     8ca:	e4 0f       	add	r30, r20
+     8cc:	f5 1f       	adc	r31, r21
+     8ce:	80 83       	st	Z, r24
+     8d0:	2f 5f       	subi	r18, 0xFF	; 255
+     8d2:	ed cf       	rjmp	.-38     	; 0x8ae <_Z19MIFARE_Authenticateh+0x4c>
+     8d4:	68 e0       	ldi	r22, 0x08	; 8
+     8d6:	88 e0       	ldi	r24, 0x08	; 8
+     8d8:	0e 94 b6 01 	call	0x36c	; 0x36c <_Z15RC522_ClearMaskhh>
+     8dc:	60 e0       	ldi	r22, 0x00	; 0
+     8de:	81 e0       	ldi	r24, 0x01	; 1
+     8e0:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     8e4:	6f e7       	ldi	r22, 0x7F	; 127
+     8e6:	84 e0       	ldi	r24, 0x04	; 4
+     8e8:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     8ec:	60 e8       	ldi	r22, 0x80	; 128
+     8ee:	8a e0       	ldi	r24, 0x0A	; 10
+     8f0:	0e 94 a8 01 	call	0x350	; 0x350 <_Z13RC522_SetMaskhh>
+     8f4:	10 e0       	ldi	r17, 0x00	; 0
+     8f6:	1c 30       	cpi	r17, 0x0C	; 12
+     8f8:	60 f4       	brcc	.+24     	; 0x912 <_Z19MIFARE_Authenticateh+0xb0>
+     8fa:	e1 e0       	ldi	r30, 0x01	; 1
+     8fc:	f0 e0       	ldi	r31, 0x00	; 0
+     8fe:	ec 0f       	add	r30, r28
+     900:	fd 1f       	adc	r31, r29
+     902:	e1 0f       	add	r30, r17
+     904:	f1 1d       	adc	r31, r1
+     906:	60 81       	ld	r22, Z
+     908:	89 e0       	ldi	r24, 0x09	; 9
+     90a:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     90e:	1f 5f       	subi	r17, 0xFF	; 255
+     910:	f2 cf       	rjmp	.-28     	; 0x8f6 <_Z19MIFARE_Authenticateh+0x94>
+     912:	6e e0       	ldi	r22, 0x0E	; 14
+     914:	81 e0       	ldi	r24, 0x01	; 1
+     916:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     91a:	80 e2       	ldi	r24, 0x20	; 32
+     91c:	9e e4       	ldi	r25, 0x4E	; 78
+     91e:	7c 01       	movw	r14, r24
+     920:	51 e0       	ldi	r21, 0x01	; 1
+     922:	e5 1a       	sub	r14, r21
+     924:	f1 08       	sbc	r15, r1
+     926:	89 2b       	or	r24, r25
+     928:	81 f0       	breq	.+32     	; 0x94a <_Z19MIFARE_Authenticateh+0xe8>
+     92a:	84 e0       	ldi	r24, 0x04	; 4
+     92c:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     930:	08 2f       	mov	r16, r24
+     932:	84 fd       	sbrc	r24, 4
+     934:	0a c0       	rjmp	.+20     	; 0x94a <_Z19MIFARE_Authenticateh+0xe8>
+     936:	80 fd       	sbrc	r24, 0
+     938:	17 c0       	rjmp	.+46     	; 0x968 <_Z19MIFARE_Authenticateh+0x106>
+     93a:	8f e8       	ldi	r24, 0x8F	; 143
+     93c:	91 e0       	ldi	r25, 0x01	; 1
+     93e:	01 97       	sbiw	r24, 0x01	; 1
+     940:	f1 f7       	brne	.-4      	; 0x93e <_Z19MIFARE_Authenticateh+0xdc>
+     942:	00 c0       	rjmp	.+0      	; 0x944 <_Z19MIFARE_Authenticateh+0xe2>
+     944:	00 00       	nop
+     946:	c7 01       	movw	r24, r14
+     948:	ea cf       	rjmp	.-44     	; 0x91e <_Z19MIFARE_Authenticateh+0xbc>
+     94a:	04 ff       	sbrs	r16, 4
+     94c:	0f c0       	rjmp	.+30     	; 0x96c <_Z19MIFARE_Authenticateh+0x10a>
+     94e:	86 e0       	ldi	r24, 0x06	; 6
+     950:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     954:	18 2f       	mov	r17, r24
+     956:	13 71       	andi	r17, 0x13	; 19
+     958:	59 f4       	brne	.+22     	; 0x970 <_Z19MIFARE_Authenticateh+0x10e>
+     95a:	88 e0       	ldi	r24, 0x08	; 8
+     95c:	0e 94 97 01 	call	0x32e	; 0x32e <_Z10RC522_Readh>
+     960:	83 fd       	sbrc	r24, 3
+     962:	07 c0       	rjmp	.+14     	; 0x972 <_Z19MIFARE_Authenticateh+0x110>
+     964:	11 e0       	ldi	r17, 0x01	; 1
+     966:	05 c0       	rjmp	.+10     	; 0x972 <_Z19MIFARE_Authenticateh+0x110>
+     968:	12 e0       	ldi	r17, 0x02	; 2
+     96a:	03 c0       	rjmp	.+6      	; 0x972 <_Z19MIFARE_Authenticateh+0x110>
+     96c:	12 e0       	ldi	r17, 0x02	; 2
+     96e:	01 c0       	rjmp	.+2      	; 0x972 <_Z19MIFARE_Authenticateh+0x110>
+     970:	11 e0       	ldi	r17, 0x01	; 1
+     972:	81 2f       	mov	r24, r17
+     974:	2c 96       	adiw	r28, 0x0c	; 12
+     976:	0f b6       	in	r0, 0x3f	; 63
+     978:	f8 94       	cli
+     97a:	de bf       	out	0x3e, r29	; 62
+     97c:	0f be       	out	0x3f, r0	; 63
+     97e:	cd bf       	out	0x3d, r28	; 61
+     980:	df 91       	pop	r29
+     982:	cf 91       	pop	r28
+     984:	1f 91       	pop	r17
+     986:	0f 91       	pop	r16
+     988:	ff 90       	pop	r15
+     98a:	ef 90       	pop	r14
+     98c:	08 95       	ret
+
+0000098e <_Z15MIFARE_CheckACKPhhh>:
+     98e:	61 30       	cpi	r22, 0x01	; 1
+     990:	49 f4       	brne	.+18     	; 0x9a4 <_Z15MIFARE_CheckACKPhhh+0x16>
+     992:	44 30       	cpi	r20, 0x04	; 4
+     994:	49 f4       	brne	.+18     	; 0x9a8 <_Z15MIFARE_CheckACKPhhh+0x1a>
+     996:	fc 01       	movw	r30, r24
+     998:	80 81       	ld	r24, Z
+     99a:	8f 70       	andi	r24, 0x0F	; 15
+     99c:	8a 30       	cpi	r24, 0x0A	; 10
+     99e:	31 f0       	breq	.+12     	; 0x9ac <_Z15MIFARE_CheckACKPhhh+0x1e>
+     9a0:	81 e0       	ldi	r24, 0x01	; 1
+     9a2:	08 95       	ret
+     9a4:	81 e0       	ldi	r24, 0x01	; 1
+     9a6:	08 95       	ret
+     9a8:	81 e0       	ldi	r24, 0x01	; 1
+     9aa:	08 95       	ret
+     9ac:	80 e0       	ldi	r24, 0x00	; 0
+     9ae:	08 95       	ret
+
+000009b0 <_Z11MIFARE_ReadhPh>:
+     9b0:	cf 92       	push	r12
+     9b2:	df 92       	push	r13
+     9b4:	ef 92       	push	r14
+     9b6:	ff 92       	push	r15
+     9b8:	0f 93       	push	r16
+     9ba:	cf 93       	push	r28
+     9bc:	df 93       	push	r29
+     9be:	cd b7       	in	r28, 0x3d	; 61
+     9c0:	de b7       	in	r29, 0x3e	; 62
+     9c2:	6c 97       	sbiw	r28, 0x1c	; 28
+     9c4:	0f b6       	in	r0, 0x3f	; 63
+     9c6:	f8 94       	cli
+     9c8:	de bf       	out	0x3e, r29	; 62
+     9ca:	0f be       	out	0x3f, r0	; 63
+     9cc:	cd bf       	out	0x3d, r28	; 61
+     9ce:	6b 01       	movw	r12, r22
+     9d0:	90 e3       	ldi	r25, 0x30	; 48
+     9d2:	99 83       	std	Y+1, r25	; 0x01
+     9d4:	8a 83       	std	Y+2, r24	; 0x02
+     9d6:	ae 01       	movw	r20, r28
+     9d8:	4b 5f       	subi	r20, 0xFB	; 251
+     9da:	5f 4f       	sbci	r21, 0xFF	; 255
+     9dc:	62 e0       	ldi	r22, 0x02	; 2
+     9de:	ce 01       	movw	r24, r28
+     9e0:	01 96       	adiw	r24, 0x01	; 1
+     9e2:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     9e6:	81 11       	cpse	r24, r1
+     9e8:	43 c0       	rjmp	.+134    	; 0xa70 <_Z11MIFARE_ReadhPh+0xc0>
+     9ea:	8d 81       	ldd	r24, Y+5	; 0x05
+     9ec:	8b 83       	std	Y+3, r24	; 0x03
+     9ee:	8e 81       	ldd	r24, Y+6	; 0x06
+     9f0:	8c 83       	std	Y+4, r24	; 0x04
+     9f2:	82 e1       	ldi	r24, 0x12	; 18
+     9f4:	89 8f       	std	Y+25, r24	; 0x19
+     9f6:	ce 01       	movw	r24, r28
+     9f8:	4a 96       	adiw	r24, 0x1a	; 26
+     9fa:	7c 01       	movw	r14, r24
+     9fc:	00 e0       	ldi	r16, 0x00	; 0
+     9fe:	9e 01       	movw	r18, r28
+     a00:	27 5e       	subi	r18, 0xE7	; 231
+     a02:	3f 4f       	sbci	r19, 0xFF	; 255
+     a04:	ae 01       	movw	r20, r28
+     a06:	49 5f       	subi	r20, 0xF9	; 249
+     a08:	5f 4f       	sbci	r21, 0xFF	; 255
+     a0a:	64 e0       	ldi	r22, 0x04	; 4
+     a0c:	49 97       	sbiw	r24, 0x19	; 25
+     a0e:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     a12:	81 11       	cpse	r24, r1
+     a14:	2f c0       	rjmp	.+94     	; 0xa74 <_Z11MIFARE_ReadhPh+0xc4>
+     a16:	89 8d       	ldd	r24, Y+25	; 0x19
+     a18:	82 31       	cpi	r24, 0x12	; 18
+     a1a:	71 f5       	brne	.+92     	; 0xa78 <_Z11MIFARE_ReadhPh+0xc8>
+     a1c:	8a 8d       	ldd	r24, Y+26	; 0x1a
+     a1e:	81 11       	cpse	r24, r1
+     a20:	2d c0       	rjmp	.+90     	; 0xa7c <_Z11MIFARE_ReadhPh+0xcc>
+     a22:	ae 01       	movw	r20, r28
+     a24:	45 5e       	subi	r20, 0xE5	; 229
+     a26:	5f 4f       	sbci	r21, 0xFF	; 255
+     a28:	60 e1       	ldi	r22, 0x10	; 16
+     a2a:	ce 01       	movw	r24, r28
+     a2c:	07 96       	adiw	r24, 0x07	; 7
+     a2e:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     a32:	81 11       	cpse	r24, r1
+     a34:	0a c0       	rjmp	.+20     	; 0xa4a <_Z11MIFARE_ReadhPh+0x9a>
+     a36:	2f 89       	ldd	r18, Y+23	; 0x17
+     a38:	9b 8d       	ldd	r25, Y+27	; 0x1b
+     a3a:	29 13       	cpse	r18, r25
+     a3c:	06 c0       	rjmp	.+12     	; 0xa4a <_Z11MIFARE_ReadhPh+0x9a>
+     a3e:	28 8d       	ldd	r18, Y+24	; 0x18
+     a40:	9c 8d       	ldd	r25, Y+28	; 0x1c
+     a42:	29 13       	cpse	r18, r25
+     a44:	02 c0       	rjmp	.+4      	; 0xa4a <_Z11MIFARE_ReadhPh+0x9a>
+     a46:	90 e0       	ldi	r25, 0x00	; 0
+     a48:	02 c0       	rjmp	.+4      	; 0xa4e <_Z11MIFARE_ReadhPh+0x9e>
+     a4a:	81 e0       	ldi	r24, 0x01	; 1
+     a4c:	18 c0       	rjmp	.+48     	; 0xa7e <_Z11MIFARE_ReadhPh+0xce>
+     a4e:	90 31       	cpi	r25, 0x10	; 16
+     a50:	b0 f4       	brcc	.+44     	; 0xa7e <_Z11MIFARE_ReadhPh+0xce>
+     a52:	29 2f       	mov	r18, r25
+     a54:	30 e0       	ldi	r19, 0x00	; 0
+     a56:	f6 01       	movw	r30, r12
+     a58:	e2 0f       	add	r30, r18
+     a5a:	f3 1f       	adc	r31, r19
+     a5c:	a7 e0       	ldi	r26, 0x07	; 7
+     a5e:	b0 e0       	ldi	r27, 0x00	; 0
+     a60:	ac 0f       	add	r26, r28
+     a62:	bd 1f       	adc	r27, r29
+     a64:	a2 0f       	add	r26, r18
+     a66:	b3 1f       	adc	r27, r19
+     a68:	2c 91       	ld	r18, X
+     a6a:	20 83       	st	Z, r18
+     a6c:	9f 5f       	subi	r25, 0xFF	; 255
+     a6e:	ef cf       	rjmp	.-34     	; 0xa4e <_Z11MIFARE_ReadhPh+0x9e>
+     a70:	81 e0       	ldi	r24, 0x01	; 1
+     a72:	05 c0       	rjmp	.+10     	; 0xa7e <_Z11MIFARE_ReadhPh+0xce>
+     a74:	81 e0       	ldi	r24, 0x01	; 1
+     a76:	03 c0       	rjmp	.+6      	; 0xa7e <_Z11MIFARE_ReadhPh+0xce>
+     a78:	81 e0       	ldi	r24, 0x01	; 1
+     a7a:	01 c0       	rjmp	.+2      	; 0xa7e <_Z11MIFARE_ReadhPh+0xce>
+     a7c:	81 e0       	ldi	r24, 0x01	; 1
+     a7e:	6c 96       	adiw	r28, 0x1c	; 28
+     a80:	0f b6       	in	r0, 0x3f	; 63
+     a82:	f8 94       	cli
+     a84:	de bf       	out	0x3e, r29	; 62
+     a86:	0f be       	out	0x3f, r0	; 63
+     a88:	cd bf       	out	0x3d, r28	; 61
+     a8a:	df 91       	pop	r29
+     a8c:	cf 91       	pop	r28
+     a8e:	0f 91       	pop	r16
+     a90:	ff 90       	pop	r15
+     a92:	ef 90       	pop	r14
+     a94:	df 90       	pop	r13
+     a96:	cf 90       	pop	r12
+     a98:	08 95       	ret
+
+00000a9a <_Z12MIFARE_WritehPh>:
+     a9a:	cf 92       	push	r12
+     a9c:	df 92       	push	r13
+     a9e:	ef 92       	push	r14
+     aa0:	ff 92       	push	r15
+     aa2:	0f 93       	push	r16
+     aa4:	cf 93       	push	r28
+     aa6:	df 93       	push	r29
+     aa8:	cd b7       	in	r28, 0x3d	; 61
+     aaa:	de b7       	in	r29, 0x3e	; 62
+     aac:	6e 97       	sbiw	r28, 0x1e	; 30
+     aae:	0f b6       	in	r0, 0x3f	; 63
+     ab0:	f8 94       	cli
+     ab2:	de bf       	out	0x3e, r29	; 62
+     ab4:	0f be       	out	0x3f, r0	; 63
+     ab6:	cd bf       	out	0x3d, r28	; 61
+     ab8:	6b 01       	movw	r12, r22
+     aba:	90 ea       	ldi	r25, 0xA0	; 160
+     abc:	99 83       	std	Y+1, r25	; 0x01
+     abe:	8a 83       	std	Y+2, r24	; 0x02
+     ac0:	ae 01       	movw	r20, r28
+     ac2:	49 5e       	subi	r20, 0xE9	; 233
+     ac4:	5f 4f       	sbci	r21, 0xFF	; 255
+     ac6:	62 e0       	ldi	r22, 0x02	; 2
+     ac8:	ce 01       	movw	r24, r28
+     aca:	01 96       	adiw	r24, 0x01	; 1
+     acc:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     ad0:	81 11       	cpse	r24, r1
+     ad2:	5a c0       	rjmp	.+180    	; 0xb88 <_Z12MIFARE_WritehPh+0xee>
+     ad4:	8f 89       	ldd	r24, Y+23	; 0x17
+     ad6:	8b 83       	std	Y+3, r24	; 0x03
+     ad8:	88 8d       	ldd	r24, Y+24	; 0x18
+     ada:	8c 83       	std	Y+4, r24	; 0x04
+     adc:	84 e0       	ldi	r24, 0x04	; 4
+     ade:	8d 8f       	std	Y+29, r24	; 0x1d
+     ae0:	ce 01       	movw	r24, r28
+     ae2:	4e 96       	adiw	r24, 0x1e	; 30
+     ae4:	7c 01       	movw	r14, r24
+     ae6:	00 e0       	ldi	r16, 0x00	; 0
+     ae8:	9e 01       	movw	r18, r28
+     aea:	23 5e       	subi	r18, 0xE3	; 227
+     aec:	3f 4f       	sbci	r19, 0xFF	; 255
+     aee:	ae 01       	movw	r20, r28
+     af0:	47 5e       	subi	r20, 0xE7	; 231
+     af2:	5f 4f       	sbci	r21, 0xFF	; 255
+     af4:	64 e0       	ldi	r22, 0x04	; 4
+     af6:	4d 97       	sbiw	r24, 0x1d	; 29
+     af8:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     afc:	81 11       	cpse	r24, r1
+     afe:	46 c0       	rjmp	.+140    	; 0xb8c <_Z12MIFARE_WritehPh+0xf2>
+     b00:	4e 8d       	ldd	r20, Y+30	; 0x1e
+     b02:	6d 8d       	ldd	r22, Y+29	; 0x1d
+     b04:	ce 01       	movw	r24, r28
+     b06:	49 96       	adiw	r24, 0x19	; 25
+     b08:	0e 94 c7 04 	call	0x98e	; 0x98e <_Z15MIFARE_CheckACKPhhh>
+     b0c:	81 11       	cpse	r24, r1
+     b0e:	40 c0       	rjmp	.+128    	; 0xb90 <_Z12MIFARE_WritehPh+0xf6>
+     b10:	20 e0       	ldi	r18, 0x00	; 0
+     b12:	20 31       	cpi	r18, 0x10	; 16
+     b14:	78 f4       	brcc	.+30     	; 0xb34 <_Z12MIFARE_WritehPh+0x9a>
+     b16:	82 2f       	mov	r24, r18
+     b18:	90 e0       	ldi	r25, 0x00	; 0
+     b1a:	f6 01       	movw	r30, r12
+     b1c:	e8 0f       	add	r30, r24
+     b1e:	f9 1f       	adc	r31, r25
+     b20:	30 81       	ld	r19, Z
+     b22:	e5 e0       	ldi	r30, 0x05	; 5
+     b24:	f0 e0       	ldi	r31, 0x00	; 0
+     b26:	ec 0f       	add	r30, r28
+     b28:	fd 1f       	adc	r31, r29
+     b2a:	e8 0f       	add	r30, r24
+     b2c:	f9 1f       	adc	r31, r25
+     b2e:	30 83       	st	Z, r19
+     b30:	2f 5f       	subi	r18, 0xFF	; 255
+     b32:	ef cf       	rjmp	.-34     	; 0xb12 <_Z12MIFARE_WritehPh+0x78>
+     b34:	ae 01       	movw	r20, r28
+     b36:	49 5e       	subi	r20, 0xE9	; 233
+     b38:	5f 4f       	sbci	r21, 0xFF	; 255
+     b3a:	60 e1       	ldi	r22, 0x10	; 16
+     b3c:	ce 01       	movw	r24, r28
+     b3e:	05 96       	adiw	r24, 0x05	; 5
+     b40:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     b44:	81 11       	cpse	r24, r1
+     b46:	26 c0       	rjmp	.+76     	; 0xb94 <_Z12MIFARE_WritehPh+0xfa>
+     b48:	8f 89       	ldd	r24, Y+23	; 0x17
+     b4a:	8d 8b       	std	Y+21, r24	; 0x15
+     b4c:	88 8d       	ldd	r24, Y+24	; 0x18
+     b4e:	8e 8b       	std	Y+22, r24	; 0x16
+     b50:	84 e0       	ldi	r24, 0x04	; 4
+     b52:	8d 8f       	std	Y+29, r24	; 0x1d
+     b54:	ce 01       	movw	r24, r28
+     b56:	4e 96       	adiw	r24, 0x1e	; 30
+     b58:	7c 01       	movw	r14, r24
+     b5a:	00 e0       	ldi	r16, 0x00	; 0
+     b5c:	9e 01       	movw	r18, r28
+     b5e:	23 5e       	subi	r18, 0xE3	; 227
+     b60:	3f 4f       	sbci	r19, 0xFF	; 255
+     b62:	ae 01       	movw	r20, r28
+     b64:	47 5e       	subi	r20, 0xE7	; 231
+     b66:	5f 4f       	sbci	r21, 0xFF	; 255
+     b68:	62 e1       	ldi	r22, 0x12	; 18
+     b6a:	49 97       	sbiw	r24, 0x19	; 25
+     b6c:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     b70:	81 11       	cpse	r24, r1
+     b72:	12 c0       	rjmp	.+36     	; 0xb98 <_Z12MIFARE_WritehPh+0xfe>
+     b74:	4e 8d       	ldd	r20, Y+30	; 0x1e
+     b76:	6d 8d       	ldd	r22, Y+29	; 0x1d
+     b78:	ce 01       	movw	r24, r28
+     b7a:	49 96       	adiw	r24, 0x19	; 25
+     b7c:	0e 94 c7 04 	call	0x98e	; 0x98e <_Z15MIFARE_CheckACKPhhh>
+     b80:	88 23       	and	r24, r24
+     b82:	59 f0       	breq	.+22     	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b84:	8a e1       	ldi	r24, 0x1A	; 26
+     b86:	09 c0       	rjmp	.+18     	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b88:	85 e1       	ldi	r24, 0x15	; 21
+     b8a:	07 c0       	rjmp	.+14     	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b8c:	86 e1       	ldi	r24, 0x16	; 22
+     b8e:	05 c0       	rjmp	.+10     	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b90:	87 e1       	ldi	r24, 0x17	; 23
+     b92:	03 c0       	rjmp	.+6      	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b94:	88 e1       	ldi	r24, 0x18	; 24
+     b96:	01 c0       	rjmp	.+2      	; 0xb9a <_Z12MIFARE_WritehPh+0x100>
+     b98:	89 e1       	ldi	r24, 0x19	; 25
+     b9a:	6e 96       	adiw	r28, 0x1e	; 30
+     b9c:	0f b6       	in	r0, 0x3f	; 63
+     b9e:	f8 94       	cli
+     ba0:	de bf       	out	0x3e, r29	; 62
+     ba2:	0f be       	out	0x3f, r0	; 63
+     ba4:	cd bf       	out	0x3d, r28	; 61
+     ba6:	df 91       	pop	r29
+     ba8:	cf 91       	pop	r28
+     baa:	0f 91       	pop	r16
+     bac:	ff 90       	pop	r15
+     bae:	ef 90       	pop	r14
+     bb0:	df 90       	pop	r13
+     bb2:	cf 90       	pop	r12
+     bb4:	08 95       	ret
+
+00000bb6 <_Z18MIFARE_StopCrypto1v>:
+     bb6:	68 e0       	ldi	r22, 0x08	; 8
+     bb8:	88 e0       	ldi	r24, 0x08	; 8
+     bba:	0e 94 b6 01 	call	0x36c	; 0x36c <_Z15RC522_ClearMaskhh>
+     bbe:	08 95       	ret
+
+00000bc0 <_Z20RC522_PrepareNewCardv>:
+     bc0:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+     bc4:	60 e0       	ldi	r22, 0x00	; 0
+     bc6:	81 e0       	ldi	r24, 0x01	; 1
+     bc8:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     bcc:	6f e7       	ldi	r22, 0x7F	; 127
+     bce:	84 e0       	ldi	r24, 0x04	; 4
+     bd0:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     bd4:	60 e8       	ldi	r22, 0x80	; 128
+     bd6:	8a e0       	ldi	r24, 0x0A	; 10
+     bd8:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     bdc:	60 e0       	ldi	r22, 0x00	; 0
+     bde:	8d e0       	ldi	r24, 0x0D	; 13
+     be0:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     be4:	60 e8       	ldi	r22, 0x80	; 128
+     be6:	8e e0       	ldi	r24, 0x0E	; 14
+     be8:	0e 94 84 01 	call	0x308	; 0x308 <_Z11RC522_Writehh>
+     bec:	0e 94 c5 01 	call	0x38a	; 0x38a <_Z15RC522_AntennaOnv>
+     bf0:	08 95       	ret
+
+00000bf2 <_Z9RFID_Haltv>:
+     bf2:	ef 92       	push	r14
+     bf4:	ff 92       	push	r15
+     bf6:	0f 93       	push	r16
+     bf8:	cf 93       	push	r28
+     bfa:	df 93       	push	r29
+     bfc:	cd b7       	in	r28, 0x3d	; 61
+     bfe:	de b7       	in	r29, 0x3e	; 62
+     c00:	2c 97       	sbiw	r28, 0x0c	; 12
+     c02:	0f b6       	in	r0, 0x3f	; 63
+     c04:	f8 94       	cli
+     c06:	de bf       	out	0x3e, r29	; 62
+     c08:	0f be       	out	0x3f, r0	; 63
+     c0a:	cd bf       	out	0x3d, r28	; 61
+     c0c:	80 e5       	ldi	r24, 0x50	; 80
+     c0e:	89 83       	std	Y+1, r24	; 0x01
+     c10:	1a 82       	std	Y+2, r1	; 0x02
+     c12:	ae 01       	movw	r20, r28
+     c14:	4b 5f       	subi	r20, 0xFB	; 251
+     c16:	5f 4f       	sbci	r21, 0xFF	; 255
+     c18:	62 e0       	ldi	r22, 0x02	; 2
+     c1a:	ce 01       	movw	r24, r28
+     c1c:	01 96       	adiw	r24, 0x01	; 1
+     c1e:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <_Z9RC522_CRCPhhS_>
+     c22:	88 23       	and	r24, r24
+     c24:	19 f0       	breq	.+6      	; 0xc2c <_Z9RFID_Haltv+0x3a>
+     c26:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+     c2a:	16 c0       	rjmp	.+44     	; 0xc58 <_Z9RFID_Haltv+0x66>
+     c2c:	8d 81       	ldd	r24, Y+5	; 0x05
+     c2e:	8b 83       	std	Y+3, r24	; 0x03
+     c30:	8e 81       	ldd	r24, Y+6	; 0x06
+     c32:	8c 83       	std	Y+4, r24	; 0x04
+     c34:	84 e0       	ldi	r24, 0x04	; 4
+     c36:	8b 87       	std	Y+11, r24	; 0x0b
+     c38:	ce 01       	movw	r24, r28
+     c3a:	0c 96       	adiw	r24, 0x0c	; 12
+     c3c:	7c 01       	movw	r14, r24
+     c3e:	00 e0       	ldi	r16, 0x00	; 0
+     c40:	9e 01       	movw	r18, r28
+     c42:	25 5f       	subi	r18, 0xF5	; 245
+     c44:	3f 4f       	sbci	r19, 0xFF	; 255
+     c46:	ae 01       	movw	r20, r28
+     c48:	49 5f       	subi	r20, 0xF9	; 249
+     c4a:	5f 4f       	sbci	r21, 0xFF	; 255
+     c4c:	64 e0       	ldi	r22, 0x04	; 4
+     c4e:	0b 97       	sbiw	r24, 0x0b	; 11
+     c50:	0e 94 24 02 	call	0x448	; 0x448 <_Z16RC522_TransceivePhhS_S_hS_>
+     c54:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+     c58:	2c 96       	adiw	r28, 0x0c	; 12
+     c5a:	0f b6       	in	r0, 0x3f	; 63
+     c5c:	f8 94       	cli
+     c5e:	de bf       	out	0x3e, r29	; 62
+     c60:	0f be       	out	0x3f, r0	; 63
+     c62:	cd bf       	out	0x3d, r28	; 61
+     c64:	df 91       	pop	r29
+     c66:	cf 91       	pop	r28
+     c68:	0f 91       	pop	r16
+     c6a:	ff 90       	pop	r15
+     c6c:	ef 90       	pop	r14
+     c6e:	08 95       	ret
+
+00000c70 <_Z11readBalancePj>:
+     c70:	0f 93       	push	r16
+     c72:	1f 93       	push	r17
+     c74:	cf 93       	push	r28
+     c76:	df 93       	push	r29
+     c78:	cd b7       	in	r28, 0x3d	; 61
+     c7a:	de b7       	in	r29, 0x3e	; 62
+     c7c:	60 97       	sbiw	r28, 0x10	; 16
+     c7e:	0f b6       	in	r0, 0x3f	; 63
+     c80:	f8 94       	cli
+     c82:	de bf       	out	0x3e, r29	; 62
+     c84:	0f be       	out	0x3f, r0	; 63
+     c86:	cd bf       	out	0x3d, r28	; 61
+     c88:	8c 01       	movw	r16, r24
+     c8a:	84 e0       	ldi	r24, 0x04	; 4
+     c8c:	0e 94 31 04 	call	0x862	; 0x862 <_Z19MIFARE_Authenticateh>
+     c90:	88 23       	and	r24, r24
+     c92:	21 f0       	breq	.+8      	; 0xc9c <_Z11readBalancePj+0x2c>
+     c94:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     c98:	81 e0       	ldi	r24, 0x01	; 1
+     c9a:	31 c0       	rjmp	.+98     	; 0xcfe <_Z11readBalancePj+0x8e>
+     c9c:	be 01       	movw	r22, r28
+     c9e:	6f 5f       	subi	r22, 0xFF	; 255
+     ca0:	7f 4f       	sbci	r23, 0xFF	; 255
+     ca2:	84 e0       	ldi	r24, 0x04	; 4
+     ca4:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+     ca8:	88 23       	and	r24, r24
+     caa:	21 f0       	breq	.+8      	; 0xcb4 <_Z11readBalancePj+0x44>
+     cac:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     cb0:	81 e0       	ldi	r24, 0x01	; 1
+     cb2:	25 c0       	rjmp	.+74     	; 0xcfe <_Z11readBalancePj+0x8e>
+     cb4:	90 e0       	ldi	r25, 0x00	; 0
+     cb6:	90 31       	cpi	r25, 0x10	; 16
+     cb8:	78 f4       	brcc	.+30     	; 0xcd8 <_Z11readBalancePj+0x68>
+     cba:	29 2f       	mov	r18, r25
+     cbc:	30 e0       	ldi	r19, 0x00	; 0
+     cbe:	e1 e0       	ldi	r30, 0x01	; 1
+     cc0:	f0 e0       	ldi	r31, 0x00	; 0
+     cc2:	ec 0f       	add	r30, r28
+     cc4:	fd 1f       	adc	r31, r29
+     cc6:	e2 0f       	add	r30, r18
+     cc8:	f3 1f       	adc	r31, r19
+     cca:	40 81       	ld	r20, Z
+     ccc:	f9 01       	movw	r30, r18
+     cce:	e1 5e       	subi	r30, 0xE1	; 225
+     cd0:	fc 4f       	sbci	r31, 0xFC	; 252
+     cd2:	40 83       	st	Z, r20
+     cd4:	9f 5f       	subi	r25, 0xFF	; 255
+     cd6:	ef cf       	rjmp	.-34     	; 0xcb6 <_Z11readBalancePj+0x46>
+     cd8:	99 81       	ldd	r25, Y+1	; 0x01
+     cda:	92 34       	cpi	r25, 0x42	; 66
+     cdc:	19 f4       	brne	.+6      	; 0xce4 <_Z11readBalancePj+0x74>
+     cde:	9a 81       	ldd	r25, Y+2	; 0x02
+     ce0:	9c 34       	cpi	r25, 0x4C	; 76
+     ce2:	21 f0       	breq	.+8      	; 0xcec <_Z11readBalancePj+0x7c>
+     ce4:	f8 01       	movw	r30, r16
+     ce6:	11 82       	std	Z+1, r1	; 0x01
+     ce8:	10 82       	st	Z, r1
+     cea:	09 c0       	rjmp	.+18     	; 0xcfe <_Z11readBalancePj+0x8e>
+     cec:	2b 81       	ldd	r18, Y+3	; 0x03
+     cee:	30 e0       	ldi	r19, 0x00	; 0
+     cf0:	32 2f       	mov	r19, r18
+     cf2:	22 27       	eor	r18, r18
+     cf4:	9c 81       	ldd	r25, Y+4	; 0x04
+     cf6:	29 2b       	or	r18, r25
+     cf8:	f8 01       	movw	r30, r16
+     cfa:	31 83       	std	Z+1, r19	; 0x01
+     cfc:	20 83       	st	Z, r18
+     cfe:	60 96       	adiw	r28, 0x10	; 16
+     d00:	0f b6       	in	r0, 0x3f	; 63
+     d02:	f8 94       	cli
+     d04:	de bf       	out	0x3e, r29	; 62
+     d06:	0f be       	out	0x3f, r0	; 63
+     d08:	cd bf       	out	0x3d, r28	; 61
+     d0a:	df 91       	pop	r29
+     d0c:	cf 91       	pop	r28
+     d0e:	1f 91       	pop	r17
+     d10:	0f 91       	pop	r16
+     d12:	08 95       	ret
+
+00000d14 <_Z14processPaymentjPj>:
+     d14:	0f 93       	push	r16
+     d16:	1f 93       	push	r17
+     d18:	cf 93       	push	r28
+     d1a:	df 93       	push	r29
+     d1c:	cd b7       	in	r28, 0x3d	; 61
+     d1e:	de b7       	in	r29, 0x3e	; 62
+     d20:	a0 97       	sbiw	r28, 0x20	; 32
+     d22:	0f b6       	in	r0, 0x3f	; 63
+     d24:	f8 94       	cli
+     d26:	de bf       	out	0x3e, r29	; 62
+     d28:	0f be       	out	0x3f, r0	; 63
+     d2a:	cd bf       	out	0x3d, r28	; 61
+     d2c:	dc 01       	movw	r26, r24
+     d2e:	90 e0       	ldi	r25, 0x00	; 0
+     d30:	90 31       	cpi	r25, 0x10	; 16
+     d32:	78 f4       	brcc	.+30     	; 0xd52 <_Z14processPaymentjPj+0x3e>
+     d34:	29 2f       	mov	r18, r25
+     d36:	30 e0       	ldi	r19, 0x00	; 0
+     d38:	f9 01       	movw	r30, r18
+     d3a:	e1 5e       	subi	r30, 0xE1	; 225
+     d3c:	fc 4f       	sbci	r31, 0xFC	; 252
+     d3e:	40 81       	ld	r20, Z
+     d40:	e1 e0       	ldi	r30, 0x01	; 1
+     d42:	f0 e0       	ldi	r31, 0x00	; 0
+     d44:	ec 0f       	add	r30, r28
+     d46:	fd 1f       	adc	r31, r29
+     d48:	e2 0f       	add	r30, r18
+     d4a:	f3 1f       	adc	r31, r19
+     d4c:	40 83       	st	Z, r20
+     d4e:	9f 5f       	subi	r25, 0xFF	; 255
+     d50:	ef cf       	rjmp	.-34     	; 0xd30 <_Z14processPaymentjPj+0x1c>
+     d52:	99 81       	ldd	r25, Y+1	; 0x01
+     d54:	92 34       	cpi	r25, 0x42	; 66
+     d56:	19 f4       	brne	.+6      	; 0xd5e <_Z14processPaymentjPj+0x4a>
+     d58:	8a 81       	ldd	r24, Y+2	; 0x02
+     d5a:	8c 34       	cpi	r24, 0x4C	; 76
+     d5c:	21 f0       	breq	.+8      	; 0xd66 <_Z14processPaymentjPj+0x52>
+     d5e:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     d62:	1f e0       	ldi	r17, 0x0F	; 15
+     d64:	60 c0       	rjmp	.+192    	; 0xe26 <_Z14processPaymentjPj+0x112>
+     d66:	8b 81       	ldd	r24, Y+3	; 0x03
+     d68:	90 e0       	ldi	r25, 0x00	; 0
+     d6a:	98 2f       	mov	r25, r24
+     d6c:	88 27       	eor	r24, r24
+     d6e:	2c 81       	ldd	r18, Y+4	; 0x04
+     d70:	82 2b       	or	r24, r18
+     d72:	8a 17       	cp	r24, r26
+     d74:	9b 07       	cpc	r25, r27
+     d76:	20 f4       	brcc	.+8      	; 0xd80 <_Z14processPaymentjPj+0x6c>
+     d78:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     d7c:	10 e1       	ldi	r17, 0x10	; 16
+     d7e:	53 c0       	rjmp	.+166    	; 0xe26 <_Z14processPaymentjPj+0x112>
+     d80:	8a 1b       	sub	r24, r26
+     d82:	9b 0b       	sbc	r25, r27
+     d84:	fb 01       	movw	r30, r22
+     d86:	91 83       	std	Z+1, r25	; 0x01
+     d88:	80 83       	st	Z, r24
+     d8a:	9b 83       	std	Y+3, r25	; 0x03
+     d8c:	8c 83       	std	Y+4, r24	; 0x04
+     d8e:	85 e0       	ldi	r24, 0x05	; 5
+     d90:	90 e0       	ldi	r25, 0x00	; 0
+     d92:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     d96:	be 01       	movw	r22, r28
+     d98:	6f 5f       	subi	r22, 0xFF	; 255
+     d9a:	7f 4f       	sbci	r23, 0xFF	; 255
+     d9c:	84 e0       	ldi	r24, 0x04	; 4
+     d9e:	0e 94 4d 05 	call	0xa9a	; 0xa9a <_Z12MIFARE_WritehPh>
+     da2:	08 2f       	mov	r16, r24
+     da4:	88 23       	and	r24, r24
+     da6:	f1 f0       	breq	.+60     	; 0xde4 <_Z14processPaymentjPj+0xd0>
+     da8:	be 01       	movw	r22, r28
+     daa:	6f 5e       	subi	r22, 0xEF	; 239
+     dac:	7f 4f       	sbci	r23, 0xFF	; 255
+     dae:	84 e0       	ldi	r24, 0x04	; 4
+     db0:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+     db4:	18 2f       	mov	r17, r24
+     db6:	81 11       	cpse	r24, r1
+     db8:	11 c0       	rjmp	.+34     	; 0xddc <_Z14processPaymentjPj+0xc8>
+     dba:	89 89       	ldd	r24, Y+17	; 0x11
+     dbc:	82 34       	cpi	r24, 0x42	; 66
+     dbe:	71 f4       	brne	.+28     	; 0xddc <_Z14processPaymentjPj+0xc8>
+     dc0:	8a 89       	ldd	r24, Y+18	; 0x12
+     dc2:	8c 34       	cpi	r24, 0x4C	; 76
+     dc4:	59 f4       	brne	.+22     	; 0xddc <_Z14processPaymentjPj+0xc8>
+     dc6:	9b 89       	ldd	r25, Y+19	; 0x13
+     dc8:	8b 81       	ldd	r24, Y+3	; 0x03
+     dca:	98 13       	cpse	r25, r24
+     dcc:	07 c0       	rjmp	.+14     	; 0xddc <_Z14processPaymentjPj+0xc8>
+     dce:	9c 89       	ldd	r25, Y+20	; 0x14
+     dd0:	8c 81       	ldd	r24, Y+4	; 0x04
+     dd2:	98 13       	cpse	r25, r24
+     dd4:	03 c0       	rjmp	.+6      	; 0xddc <_Z14processPaymentjPj+0xc8>
+     dd6:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     dda:	25 c0       	rjmp	.+74     	; 0xe26 <_Z14processPaymentjPj+0x112>
+     ddc:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     de0:	10 2f       	mov	r17, r16
+     de2:	21 c0       	rjmp	.+66     	; 0xe26 <_Z14processPaymentjPj+0x112>
+     de4:	be 01       	movw	r22, r28
+     de6:	6f 5e       	subi	r22, 0xEF	; 239
+     de8:	7f 4f       	sbci	r23, 0xFF	; 255
+     dea:	84 e0       	ldi	r24, 0x04	; 4
+     dec:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+     df0:	18 2f       	mov	r17, r24
+     df2:	88 23       	and	r24, r24
+     df4:	21 f0       	breq	.+8      	; 0xdfe <_Z14processPaymentjPj+0xea>
+     df6:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     dfa:	12 e1       	ldi	r17, 0x12	; 18
+     dfc:	14 c0       	rjmp	.+40     	; 0xe26 <_Z14processPaymentjPj+0x112>
+     dfe:	89 89       	ldd	r24, Y+17	; 0x11
+     e00:	82 34       	cpi	r24, 0x42	; 66
+     e02:	59 f4       	brne	.+22     	; 0xe1a <_Z14processPaymentjPj+0x106>
+     e04:	8a 89       	ldd	r24, Y+18	; 0x12
+     e06:	8c 34       	cpi	r24, 0x4C	; 76
+     e08:	41 f4       	brne	.+16     	; 0xe1a <_Z14processPaymentjPj+0x106>
+     e0a:	9b 89       	ldd	r25, Y+19	; 0x13
+     e0c:	8b 81       	ldd	r24, Y+3	; 0x03
+     e0e:	98 13       	cpse	r25, r24
+     e10:	04 c0       	rjmp	.+8      	; 0xe1a <_Z14processPaymentjPj+0x106>
+     e12:	9c 89       	ldd	r25, Y+20	; 0x14
+     e14:	8c 81       	ldd	r24, Y+4	; 0x04
+     e16:	98 17       	cp	r25, r24
+     e18:	21 f0       	breq	.+8      	; 0xe22 <_Z14processPaymentjPj+0x10e>
+     e1a:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     e1e:	12 e1       	ldi	r17, 0x12	; 18
+     e20:	02 c0       	rjmp	.+4      	; 0xe26 <_Z14processPaymentjPj+0x112>
+     e22:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+     e26:	81 2f       	mov	r24, r17
+     e28:	a0 96       	adiw	r28, 0x20	; 32
+     e2a:	0f b6       	in	r0, 0x3f	; 63
+     e2c:	f8 94       	cli
+     e2e:	de bf       	out	0x3e, r29	; 62
+     e30:	0f be       	out	0x3f, r0	; 63
+     e32:	cd bf       	out	0x3d, r28	; 61
+     e34:	df 91       	pop	r29
+     e36:	cf 91       	pop	r28
+     e38:	1f 91       	pop	r17
+     e3a:	0f 91       	pop	r16
+     e3c:	08 95       	ret
+
+00000e3e <_Z12GetSlotPriceh>:
+     e3e:	82 30       	cpi	r24, 0x02	; 2
+     e40:	19 f4       	brne	.+6      	; 0xe48 <_Z12GetSlotPriceh+0xa>
+     e42:	89 e1       	ldi	r24, 0x19	; 25
+     e44:	90 e0       	ldi	r25, 0x00	; 0
+     e46:	08 95       	ret
+     e48:	82 e3       	ldi	r24, 0x32	; 50
+     e4a:	90 e0       	ldi	r25, 0x00	; 0
+     e4c:	08 95       	ret
+
+00000e4e <_Z15GetSlotTouchPinh>:
+     e4e:	82 30       	cpi	r24, 0x02	; 2
+     e50:	11 f4       	brne	.+4      	; 0xe56 <_Z15GetSlotTouchPinh+0x8>
+     e52:	81 e0       	ldi	r24, 0x01	; 1
+     e54:	08 95       	ret
+     e56:	80 e0       	ldi	r24, 0x00	; 0
+     e58:	08 95       	ret
+
+00000e5a <_Z17showSlotSelectionv>:
+     e5a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+     e5e:	60 e0       	ldi	r22, 0x00	; 0
+     e60:	80 e0       	ldi	r24, 0x00	; 0
+     e62:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+     e66:	80 e6       	ldi	r24, 0x60	; 96
+     e68:	90 e0       	ldi	r25, 0x00	; 0
+     e6a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+     e6e:	61 e0       	ldi	r22, 0x01	; 1
+     e70:	80 e0       	ldi	r24, 0x00	; 0
+     e72:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+     e76:	8f e6       	ldi	r24, 0x6F	; 111
+     e78:	90 e0       	ldi	r25, 0x00	; 0
+     e7a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+     e7e:	08 95       	ret
+
+00000e80 <_Z20waitForSlotSelectionv>:
+     e80:	0f 93       	push	r16
+     e82:	1f 93       	push	r17
+     e84:	cf 93       	push	r28
+     e86:	df 93       	push	r29
+     e88:	89 b3       	in	r24, 0x19	; 25
+     e8a:	c9 b3       	in	r28, 0x19	; 25
+     e8c:	c2 70       	andi	r28, 0x02	; 2
+     e8e:	d0 e0       	ldi	r29, 0x00	; 0
+     e90:	08 2f       	mov	r16, r24
+     e92:	01 70       	andi	r16, 0x01	; 1
+     e94:	10 e0       	ldi	r17, 0x00	; 0
+     e96:	80 ff       	sbrs	r24, 0
+     e98:	18 c0       	rjmp	.+48     	; 0xeca <_Z20waitForSlotSelectionv+0x4a>
+     e9a:	20 97       	sbiw	r28, 0x00	; 0
+     e9c:	b1 f4       	brne	.+44     	; 0xeca <_Z20waitForSlotSelectionv+0x4a>
+     e9e:	80 e5       	ldi	r24, 0x50	; 80
+     ea0:	90 e0       	ldi	r25, 0x00	; 0
+     ea2:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     ea6:	c8 9b       	sbis	0x19, 0	; 25
+     ea8:	04 c0       	rjmp	.+8      	; 0xeb2 <_Z20waitForSlotSelectionv+0x32>
+     eaa:	c9 9b       	sbis	0x19, 1	; 25
+     eac:	04 c0       	rjmp	.+8      	; 0xeb6 <_Z20waitForSlotSelectionv+0x36>
+     eae:	80 e0       	ldi	r24, 0x00	; 0
+     eb0:	03 c0       	rjmp	.+6      	; 0xeb8 <_Z20waitForSlotSelectionv+0x38>
+     eb2:	80 e0       	ldi	r24, 0x00	; 0
+     eb4:	01 c0       	rjmp	.+2      	; 0xeb8 <_Z20waitForSlotSelectionv+0x38>
+     eb6:	81 e0       	ldi	r24, 0x01	; 1
+     eb8:	88 23       	and	r24, r24
+     eba:	39 f0       	breq	.+14     	; 0xeca <_Z20waitForSlotSelectionv+0x4a>
+     ebc:	c8 9b       	sbis	0x19, 0	; 25
+     ebe:	24 c0       	rjmp	.+72     	; 0xf08 <_Z20waitForSlotSelectionv+0x88>
+     ec0:	85 e0       	ldi	r24, 0x05	; 5
+     ec2:	90 e0       	ldi	r25, 0x00	; 0
+     ec4:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     ec8:	f9 cf       	rjmp	.-14     	; 0xebc <_Z20waitForSlotSelectionv+0x3c>
+     eca:	cd 2b       	or	r28, r29
+     ecc:	c1 f0       	breq	.+48     	; 0xefe <_Z20waitForSlotSelectionv+0x7e>
+     ece:	01 2b       	or	r16, r17
+     ed0:	b1 f4       	brne	.+44     	; 0xefe <_Z20waitForSlotSelectionv+0x7e>
+     ed2:	80 e5       	ldi	r24, 0x50	; 80
+     ed4:	90 e0       	ldi	r25, 0x00	; 0
+     ed6:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     eda:	c9 9b       	sbis	0x19, 1	; 25
+     edc:	04 c0       	rjmp	.+8      	; 0xee6 <_Z20waitForSlotSelectionv+0x66>
+     ede:	c8 9b       	sbis	0x19, 0	; 25
+     ee0:	04 c0       	rjmp	.+8      	; 0xeea <_Z20waitForSlotSelectionv+0x6a>
+     ee2:	80 e0       	ldi	r24, 0x00	; 0
+     ee4:	03 c0       	rjmp	.+6      	; 0xeec <_Z20waitForSlotSelectionv+0x6c>
+     ee6:	80 e0       	ldi	r24, 0x00	; 0
+     ee8:	01 c0       	rjmp	.+2      	; 0xeec <_Z20waitForSlotSelectionv+0x6c>
+     eea:	81 e0       	ldi	r24, 0x01	; 1
+     eec:	88 23       	and	r24, r24
+     eee:	39 f0       	breq	.+14     	; 0xefe <_Z20waitForSlotSelectionv+0x7e>
+     ef0:	c9 9b       	sbis	0x19, 1	; 25
+     ef2:	0c c0       	rjmp	.+24     	; 0xf0c <_Z20waitForSlotSelectionv+0x8c>
+     ef4:	85 e0       	ldi	r24, 0x05	; 5
+     ef6:	90 e0       	ldi	r25, 0x00	; 0
+     ef8:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     efc:	f9 cf       	rjmp	.-14     	; 0xef0 <_Z20waitForSlotSelectionv+0x70>
+     efe:	8a e0       	ldi	r24, 0x0A	; 10
+     f00:	90 e0       	ldi	r25, 0x00	; 0
+     f02:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     f06:	c0 cf       	rjmp	.-128    	; 0xe88 <_Z20waitForSlotSelectionv+0x8>
+     f08:	81 e0       	ldi	r24, 0x01	; 1
+     f0a:	01 c0       	rjmp	.+2      	; 0xf0e <_Z20waitForSlotSelectionv+0x8e>
+     f0c:	82 e0       	ldi	r24, 0x02	; 2
+     f0e:	df 91       	pop	r29
+     f10:	cf 91       	pop	r28
+     f12:	1f 91       	pop	r17
+     f14:	0f 91       	pop	r16
+     f16:	08 95       	ret
+
+00000f18 <_Z20waitForPurchaseTouchh>:
+     f18:	ff 92       	push	r15
+     f1a:	0f 93       	push	r16
+     f1c:	1f 93       	push	r17
+     f1e:	cf 93       	push	r28
+     f20:	df 93       	push	r29
+     f22:	0e 94 27 07 	call	0xe4e	; 0xe4e <_Z15GetSlotTouchPinh>
+     f26:	f8 2e       	mov	r15, r24
+     f28:	c0 e0       	ldi	r28, 0x00	; 0
+     f2a:	d0 e0       	ldi	r29, 0x00	; 0
+     f2c:	c0 31       	cpi	r28, 0x10	; 16
+     f2e:	87 e2       	ldi	r24, 0x27	; 39
+     f30:	d8 07       	cpc	r29, r24
+     f32:	70 f5       	brcc	.+92     	; 0xf90 <_Z20waitForPurchaseTouchh+0x78>
+     f34:	89 b3       	in	r24, 0x19	; 25
+     f36:	0f 2d       	mov	r16, r15
+     f38:	90 e0       	ldi	r25, 0x00	; 0
+     f3a:	0f 2c       	mov	r0, r15
+     f3c:	02 c0       	rjmp	.+4      	; 0xf42 <_Z20waitForPurchaseTouchh+0x2a>
+     f3e:	95 95       	asr	r25
+     f40:	87 95       	ror	r24
+     f42:	0a 94       	dec	r0
+     f44:	e2 f7       	brpl	.-8      	; 0xf3e <_Z20waitForPurchaseTouchh+0x26>
+     f46:	80 ff       	sbrs	r24, 0
+     f48:	1d c0       	rjmp	.+58     	; 0xf84 <_Z20waitForPurchaseTouchh+0x6c>
+     f4a:	80 e5       	ldi	r24, 0x50	; 80
+     f4c:	90 e0       	ldi	r25, 0x00	; 0
+     f4e:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     f52:	89 b3       	in	r24, 0x19	; 25
+     f54:	90 e0       	ldi	r25, 0x00	; 0
+     f56:	0f 2c       	mov	r0, r15
+     f58:	02 c0       	rjmp	.+4      	; 0xf5e <_Z20waitForPurchaseTouchh+0x46>
+     f5a:	95 95       	asr	r25
+     f5c:	87 95       	ror	r24
+     f5e:	0a 94       	dec	r0
+     f60:	e2 f7       	brpl	.-8      	; 0xf5a <_Z20waitForPurchaseTouchh+0x42>
+     f62:	80 ff       	sbrs	r24, 0
+     f64:	0f c0       	rjmp	.+30     	; 0xf84 <_Z20waitForPurchaseTouchh+0x6c>
+     f66:	89 b3       	in	r24, 0x19	; 25
+     f68:	90 e0       	ldi	r25, 0x00	; 0
+     f6a:	00 2e       	mov	r0, r16
+     f6c:	02 c0       	rjmp	.+4      	; 0xf72 <_Z20waitForPurchaseTouchh+0x5a>
+     f6e:	95 95       	asr	r25
+     f70:	87 95       	ror	r24
+     f72:	0a 94       	dec	r0
+     f74:	e2 f7       	brpl	.-8      	; 0xf6e <_Z20waitForPurchaseTouchh+0x56>
+     f76:	80 ff       	sbrs	r24, 0
+     f78:	0d c0       	rjmp	.+26     	; 0xf94 <_Z20waitForPurchaseTouchh+0x7c>
+     f7a:	85 e0       	ldi	r24, 0x05	; 5
+     f7c:	90 e0       	ldi	r25, 0x00	; 0
+     f7e:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     f82:	f1 cf       	rjmp	.-30     	; 0xf66 <_Z20waitForPurchaseTouchh+0x4e>
+     f84:	8a e0       	ldi	r24, 0x0A	; 10
+     f86:	90 e0       	ldi	r25, 0x00	; 0
+     f88:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+     f8c:	2a 96       	adiw	r28, 0x0a	; 10
+     f8e:	ce cf       	rjmp	.-100    	; 0xf2c <_Z20waitForPurchaseTouchh+0x14>
+     f90:	80 e0       	ldi	r24, 0x00	; 0
+     f92:	01 c0       	rjmp	.+2      	; 0xf96 <_Z20waitForPurchaseTouchh+0x7e>
+     f94:	81 e0       	ldi	r24, 0x01	; 1
+     f96:	df 91       	pop	r29
+     f98:	cf 91       	pop	r28
+     f9a:	1f 91       	pop	r17
+     f9c:	0f 91       	pop	r16
+     f9e:	ff 90       	pop	r15
+     fa0:	08 95       	ret
+
+00000fa2 <_Z21Disconnect_All_Motorsv>:
+     fa2:	8f b5       	in	r24, 0x2f	; 47
+     fa4:	8f 70       	andi	r24, 0x0F	; 15
+     fa6:	8f bd       	out	0x2f, r24	; 47
+     fa8:	82 b3       	in	r24, 0x12	; 18
+     faa:	8f 7c       	andi	r24, 0xCF	; 207
+     fac:	82 bb       	out	0x12, r24	; 18
+     fae:	08 95       	ret
+
+00000fb0 <_Z20Start_Selected_Motorh>:
+     fb0:	cf 93       	push	r28
+     fb2:	c8 2f       	mov	r28, r24
+     fb4:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+     fb8:	c2 30       	cpi	r28, 0x02	; 2
+     fba:	41 f4       	brne	.+16     	; 0xfcc <_Z20Start_Selected_Motorh+0x1c>
+     fbc:	84 ec       	ldi	r24, 0xC4	; 196
+     fbe:	99 e0       	ldi	r25, 0x09	; 9
+     fc0:	99 bd       	out	0x29, r25	; 41
+     fc2:	88 bd       	out	0x28, r24	; 40
+     fc4:	8f b5       	in	r24, 0x2f	; 47
+     fc6:	80 62       	ori	r24, 0x20	; 32
+     fc8:	8f bd       	out	0x2f, r24	; 47
+     fca:	07 c0       	rjmp	.+14     	; 0xfda <_Z20Start_Selected_Motorh+0x2a>
+     fcc:	84 ec       	ldi	r24, 0xC4	; 196
+     fce:	99 e0       	ldi	r25, 0x09	; 9
+     fd0:	9b bd       	out	0x2b, r25	; 43
+     fd2:	8a bd       	out	0x2a, r24	; 42
+     fd4:	8f b5       	in	r24, 0x2f	; 47
+     fd6:	80 68       	ori	r24, 0x80	; 128
+     fd8:	8f bd       	out	0x2f, r24	; 47
+     fda:	cf 91       	pop	r28
+     fdc:	08 95       	ret
+
+00000fde <_Z19Stop_Selected_Motorh>:
+     fde:	82 30       	cpi	r24, 0x02	; 2
+     fe0:	29 f4       	brne	.+10     	; 0xfec <_Z19Stop_Selected_Motorh+0xe>
+     fe2:	8e ef       	ldi	r24, 0xFE	; 254
+     fe4:	9b e0       	ldi	r25, 0x0B	; 11
+     fe6:	99 bd       	out	0x29, r25	; 41
+     fe8:	88 bd       	out	0x28, r24	; 40
+     fea:	08 95       	ret
+     fec:	8e ef       	ldi	r24, 0xFE	; 254
+     fee:	9b e0       	ldi	r25, 0x0B	; 11
+     ff0:	9b bd       	out	0x2b, r25	; 43
+     ff2:	8a bd       	out	0x2a, r24	; 42
+     ff4:	08 95       	ret
+
+00000ff6 <_Z14Servo_PWM_Initv>:
+     ff6:	81 b3       	in	r24, 0x11	; 17
+     ff8:	80 63       	ori	r24, 0x30	; 48
+     ffa:	81 bb       	out	0x11, r24	; 17
+     ffc:	82 e0       	ldi	r24, 0x02	; 2
+     ffe:	8f bd       	out	0x2f, r24	; 47
+    1000:	8a e1       	ldi	r24, 0x1A	; 26
+    1002:	8e bd       	out	0x2e, r24	; 46
+    1004:	8f e3       	ldi	r24, 0x3F	; 63
+    1006:	9c e9       	ldi	r25, 0x9C	; 156
+    1008:	97 bd       	out	0x27, r25	; 39
+    100a:	86 bd       	out	0x26, r24	; 38
+    100c:	8e ef       	ldi	r24, 0xFE	; 254
+    100e:	9b e0       	ldi	r25, 0x0B	; 11
+    1010:	9b bd       	out	0x2b, r25	; 43
+    1012:	8a bd       	out	0x2a, r24	; 42
+    1014:	99 bd       	out	0x29, r25	; 41
+    1016:	88 bd       	out	0x28, r24	; 40
+    1018:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    101c:	89 b7       	in	r24, 0x39	; 57
+    101e:	8b 7f       	andi	r24, 0xFB	; 251
+    1020:	89 bf       	out	0x39, r24	; 57
+    1022:	08 95       	ret
+
+00001024 <__vector_9>:
+    1024:	1f 92       	push	r1
+    1026:	0f 92       	push	r0
+    1028:	0f b6       	in	r0, 0x3f	; 63
+    102a:	0f 92       	push	r0
+    102c:	11 24       	eor	r1, r1
+    102e:	2f 93       	push	r18
+    1030:	3f 93       	push	r19
+    1032:	4f 93       	push	r20
+    1034:	5f 93       	push	r21
+    1036:	6f 93       	push	r22
+    1038:	7f 93       	push	r23
+    103a:	8f 93       	push	r24
+    103c:	9f 93       	push	r25
+    103e:	af 93       	push	r26
+    1040:	bf 93       	push	r27
+    1042:	ef 93       	push	r30
+    1044:	ff 93       	push	r31
+    1046:	80 91 1d 03 	lds	r24, 0x031D	; 0x80031d <dispenseTicks>
+    104a:	90 91 1e 03 	lds	r25, 0x031E	; 0x80031e <dispenseTicks+0x1>
+    104e:	8c 32       	cpi	r24, 0x2C	; 44
+    1050:	91 40       	sbci	r25, 0x01	; 1
+    1052:	48 f4       	brcc	.+18     	; 0x1066 <__vector_9+0x42>
+    1054:	80 91 1d 03 	lds	r24, 0x031D	; 0x80031d <dispenseTicks>
+    1058:	90 91 1e 03 	lds	r25, 0x031E	; 0x80031e <dispenseTicks+0x1>
+    105c:	01 96       	adiw	r24, 0x01	; 1
+    105e:	90 93 1e 03 	sts	0x031E, r25	; 0x80031e <dispenseTicks+0x1>
+    1062:	80 93 1d 03 	sts	0x031D, r24	; 0x80031d <dispenseTicks>
+    1066:	80 91 1d 03 	lds	r24, 0x031D	; 0x80031d <dispenseTicks>
+    106a:	90 91 1e 03 	lds	r25, 0x031E	; 0x80031e <dispenseTicks+0x1>
+    106e:	8c 32       	cpi	r24, 0x2C	; 44
+    1070:	91 40       	sbci	r25, 0x01	; 1
+    1072:	28 f0       	brcs	.+10     	; 0x107e <__vector_9+0x5a>
+    1074:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    1078:	81 e0       	ldi	r24, 0x01	; 1
+    107a:	80 93 1c 03 	sts	0x031C, r24	; 0x80031c <__data_end>
+    107e:	ff 91       	pop	r31
+    1080:	ef 91       	pop	r30
+    1082:	bf 91       	pop	r27
+    1084:	af 91       	pop	r26
+    1086:	9f 91       	pop	r25
+    1088:	8f 91       	pop	r24
+    108a:	7f 91       	pop	r23
+    108c:	6f 91       	pop	r22
+    108e:	5f 91       	pop	r21
+    1090:	4f 91       	pop	r20
+    1092:	3f 91       	pop	r19
+    1094:	2f 91       	pop	r18
+    1096:	0f 90       	pop	r0
+    1098:	0f be       	out	0x3f, r0	; 63
+    109a:	0f 90       	pop	r0
+    109c:	1f 90       	pop	r1
+    109e:	18 95       	reti
+
+000010a0 <_Z15Ultrasonic_Initv>:
+    10a0:	81 b3       	in	r24, 0x11	; 17
+    10a2:	81 60       	ori	r24, 0x01	; 1
+    10a4:	81 bb       	out	0x11, r24	; 17
+    10a6:	81 b3       	in	r24, 0x11	; 17
+    10a8:	8d 7f       	andi	r24, 0xFD	; 253
+    10aa:	81 bb       	out	0x11, r24	; 17
+    10ac:	82 b3       	in	r24, 0x12	; 18
+    10ae:	8e 7f       	andi	r24, 0xFE	; 254
+    10b0:	82 bb       	out	0x12, r24	; 18
+    10b2:	08 95       	ret
+
+000010b4 <_Z13Read_Distancev>:
+    10b4:	82 b3       	in	r24, 0x12	; 18
+    10b6:	81 60       	ori	r24, 0x01	; 1
+    10b8:	82 bb       	out	0x12, r24	; 18
+    10ba:	25 e3       	ldi	r18, 0x35	; 53
+    10bc:	2a 95       	dec	r18
+    10be:	f1 f7       	brne	.-4      	; 0x10bc <_Z13Read_Distancev+0x8>
+    10c0:	00 00       	nop
+    10c2:	82 b3       	in	r24, 0x12	; 18
+    10c4:	8e 7f       	andi	r24, 0xFE	; 254
+    10c6:	82 bb       	out	0x12, r24	; 18
+    10c8:	80 e0       	ldi	r24, 0x00	; 0
+    10ca:	90 e0       	ldi	r25, 0x00	; 0
+    10cc:	81 99       	sbic	0x10, 1	; 16
+    10ce:	0a c0       	rjmp	.+20     	; 0x10e4 <_Z13Read_Distancev+0x30>
+    10d0:	25 e0       	ldi	r18, 0x05	; 5
+    10d2:	2a 95       	dec	r18
+    10d4:	f1 f7       	brne	.-4      	; 0x10d2 <_Z13Read_Distancev+0x1e>
+    10d6:	00 00       	nop
+    10d8:	01 96       	adiw	r24, 0x01	; 1
+    10da:	81 3a       	cpi	r24, 0xA1	; 161
+    10dc:	2f e0       	ldi	r18, 0x0F	; 15
+    10de:	92 07       	cpc	r25, r18
+    10e0:	a8 f3       	brcs	.-22     	; 0x10cc <_Z13Read_Distancev+0x18>
+    10e2:	19 c0       	rjmp	.+50     	; 0x1116 <_Z13Read_Distancev+0x62>
+    10e4:	20 e0       	ldi	r18, 0x00	; 0
+    10e6:	30 e0       	ldi	r19, 0x00	; 0
+    10e8:	81 9b       	sbis	0x10, 1	; 16
+    10ea:	0a c0       	rjmp	.+20     	; 0x1100 <_Z13Read_Distancev+0x4c>
+    10ec:	85 e0       	ldi	r24, 0x05	; 5
+    10ee:	8a 95       	dec	r24
+    10f0:	f1 f7       	brne	.-4      	; 0x10ee <_Z13Read_Distancev+0x3a>
+    10f2:	00 00       	nop
+    10f4:	2f 5f       	subi	r18, 0xFF	; 255
+    10f6:	3f 4f       	sbci	r19, 0xFF	; 255
+    10f8:	21 33       	cpi	r18, 0x31	; 49
+    10fa:	85 e7       	ldi	r24, 0x75	; 117
+    10fc:	38 07       	cpc	r19, r24
+    10fe:	a0 f3       	brcs	.-24     	; 0x10e8 <_Z13Read_Distancev+0x34>
+    1100:	af e9       	ldi	r26, 0x9F	; 159
+    1102:	b6 e4       	ldi	r27, 0x46	; 70
+    1104:	0e 94 54 0d 	call	0x1aa8	; 0x1aa8 <__umulhisi3>
+    1108:	92 95       	swap	r25
+    110a:	82 95       	swap	r24
+    110c:	8f 70       	andi	r24, 0x0F	; 15
+    110e:	89 27       	eor	r24, r25
+    1110:	9f 70       	andi	r25, 0x0F	; 15
+    1112:	89 27       	eor	r24, r25
+    1114:	08 95       	ret
+    1116:	80 e9       	ldi	r24, 0x90	; 144
+    1118:	91 e0       	ldi	r25, 0x01	; 1
+    111a:	08 95       	ret
+
+0000111c <_Z16Dispense_Producth>:
+    111c:	cf 93       	push	r28
+    111e:	c8 2f       	mov	r28, r24
+    1120:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    1124:	82 b3       	in	r24, 0x12	; 18
+    1126:	8f 7b       	andi	r24, 0xBF	; 191
+    1128:	82 bb       	out	0x12, r24	; 18
+    112a:	82 b3       	in	r24, 0x12	; 18
+    112c:	8f 77       	andi	r24, 0x7F	; 127
+    112e:	82 bb       	out	0x12, r24	; 18
+    1130:	10 92 1e 03 	sts	0x031E, r1	; 0x80031e <dispenseTicks+0x1>
+    1134:	10 92 1d 03 	sts	0x031D, r1	; 0x80031d <dispenseTicks>
+    1138:	10 92 1c 03 	sts	0x031C, r1	; 0x80031c <__data_end>
+    113c:	1d bc       	out	0x2d, r1	; 45
+    113e:	1c bc       	out	0x2c, r1	; 44
+    1140:	84 e0       	ldi	r24, 0x04	; 4
+    1142:	88 bf       	out	0x38, r24	; 56
+    1144:	82 b3       	in	r24, 0x12	; 18
+    1146:	80 68       	ori	r24, 0x80	; 128
+    1148:	82 bb       	out	0x12, r24	; 18
+    114a:	8c 2f       	mov	r24, r28
+    114c:	0e 94 d8 07 	call	0xfb0	; 0xfb0 <_Z20Start_Selected_Motorh>
+    1150:	89 b7       	in	r24, 0x39	; 57
+    1152:	84 60       	ori	r24, 0x04	; 4
+    1154:	89 bf       	out	0x39, r24	; 57
+    1156:	80 91 1c 03 	lds	r24, 0x031C	; 0x80031c <__data_end>
+    115a:	81 11       	cpse	r24, r1
+    115c:	2b c0       	rjmp	.+86     	; 0x11b4 <_Z16Dispense_Producth+0x98>
+    115e:	0e 94 5a 08 	call	0x10b4	; 0x10b4 <_Z13Read_Distancev>
+    1162:	42 97       	sbiw	r24, 0x12	; 18
+    1164:	10 f5       	brcc	.+68     	; 0x11aa <_Z16Dispense_Producth+0x8e>
+    1166:	8c 2f       	mov	r24, r28
+    1168:	0e 94 ef 07 	call	0xfde	; 0xfde <_Z19Stop_Selected_Motorh>
+    116c:	80 e5       	ldi	r24, 0x50	; 80
+    116e:	90 e0       	ldi	r25, 0x00	; 0
+    1170:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1174:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    1178:	89 b7       	in	r24, 0x39	; 57
+    117a:	8b 7f       	andi	r24, 0xFB	; 251
+    117c:	89 bf       	out	0x39, r24	; 57
+    117e:	82 b3       	in	r24, 0x12	; 18
+    1180:	8f 77       	andi	r24, 0x7F	; 127
+    1182:	82 bb       	out	0x12, r24	; 18
+    1184:	c0 e0       	ldi	r28, 0x00	; 0
+    1186:	c3 30       	cpi	r28, 0x03	; 3
+    1188:	10 f5       	brcc	.+68     	; 0x11ce <_Z16Dispense_Producth+0xb2>
+    118a:	82 b3       	in	r24, 0x12	; 18
+    118c:	80 64       	ori	r24, 0x40	; 64
+    118e:	82 bb       	out	0x12, r24	; 18
+    1190:	88 e7       	ldi	r24, 0x78	; 120
+    1192:	90 e0       	ldi	r25, 0x00	; 0
+    1194:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1198:	82 b3       	in	r24, 0x12	; 18
+    119a:	8f 7b       	andi	r24, 0xBF	; 191
+    119c:	82 bb       	out	0x12, r24	; 18
+    119e:	88 e7       	ldi	r24, 0x78	; 120
+    11a0:	90 e0       	ldi	r25, 0x00	; 0
+    11a2:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    11a6:	cf 5f       	subi	r28, 0xFF	; 255
+    11a8:	ee cf       	rjmp	.-36     	; 0x1186 <_Z16Dispense_Producth+0x6a>
+    11aa:	84 e1       	ldi	r24, 0x14	; 20
+    11ac:	90 e0       	ldi	r25, 0x00	; 0
+    11ae:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    11b2:	d1 cf       	rjmp	.-94     	; 0x1156 <_Z16Dispense_Producth+0x3a>
+    11b4:	89 b7       	in	r24, 0x39	; 57
+    11b6:	8b 7f       	andi	r24, 0xFB	; 251
+    11b8:	89 bf       	out	0x39, r24	; 57
+    11ba:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    11be:	82 b3       	in	r24, 0x12	; 18
+    11c0:	8f 77       	andi	r24, 0x7F	; 127
+    11c2:	82 bb       	out	0x12, r24	; 18
+    11c4:	82 b3       	in	r24, 0x12	; 18
+    11c6:	8f 7b       	andi	r24, 0xBF	; 191
+    11c8:	82 bb       	out	0x12, r24	; 18
+    11ca:	80 e0       	ldi	r24, 0x00	; 0
+    11cc:	01 c0       	rjmp	.+2      	; 0x11d0 <_Z16Dispense_Producth+0xb4>
+    11ce:	81 e0       	ldi	r24, 0x01	; 1
+    11d0:	cf 91       	pop	r28
+    11d2:	08 95       	ret
+
+000011d4 <_Z14Refund_PaymentPKhjjPj>:
+    11d4:	9f 92       	push	r9
+    11d6:	af 92       	push	r10
+    11d8:	bf 92       	push	r11
+    11da:	cf 92       	push	r12
+    11dc:	df 92       	push	r13
+    11de:	ef 92       	push	r14
+    11e0:	ff 92       	push	r15
+    11e2:	0f 93       	push	r16
+    11e4:	1f 93       	push	r17
+    11e6:	cf 93       	push	r28
+    11e8:	df 93       	push	r29
+    11ea:	cd b7       	in	r28, 0x3d	; 61
+    11ec:	de b7       	in	r29, 0x3e	; 62
+    11ee:	a0 97       	sbiw	r28, 0x20	; 32
+    11f0:	0f b6       	in	r0, 0x3f	; 63
+    11f2:	f8 94       	cli
+    11f4:	de bf       	out	0x3e, r29	; 62
+    11f6:	0f be       	out	0x3f, r0	; 63
+    11f8:	cd bf       	out	0x3d, r28	; 61
+    11fa:	8c 01       	movw	r16, r24
+    11fc:	6b 01       	movw	r12, r22
+    11fe:	7a 01       	movw	r14, r20
+    1200:	59 01       	movw	r10, r18
+    1202:	0e 94 b9 02 	call	0x572	; 0x572 <_Z10RC522_Initv>
+    1206:	88 23       	and	r24, r24
+    1208:	99 f0       	breq	.+38     	; 0x1230 <_Z14Refund_PaymentPKhjjPj+0x5c>
+    120a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    120e:	8c e7       	ldi	r24, 0x7C	; 124
+    1210:	90 e0       	ldi	r25, 0x00	; 0
+    1212:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1216:	61 e0       	ldi	r22, 0x01	; 1
+    1218:	80 e0       	ldi	r24, 0x00	; 0
+    121a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    121e:	88 e8       	ldi	r24, 0x88	; 136
+    1220:	90 e0       	ldi	r25, 0x00	; 0
+    1222:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1226:	84 ef       	ldi	r24, 0xF4	; 244
+    1228:	91 e0       	ldi	r25, 0x01	; 1
+    122a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    122e:	e9 cf       	rjmp	.-46     	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    1230:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    1234:	88 e9       	ldi	r24, 0x98	; 152
+    1236:	90 e0       	ldi	r25, 0x00	; 0
+    1238:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    123c:	61 e0       	ldi	r22, 0x01	; 1
+    123e:	80 e0       	ldi	r24, 0x00	; 0
+    1240:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    1244:	89 ea       	ldi	r24, 0xA9	; 169
+    1246:	90 e0       	ldi	r25, 0x00	; 0
+    1248:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    124c:	0e 94 2f 03 	call	0x65e	; 0x65e <_Z12RFID_Requestv>
+    1250:	88 23       	and	r24, r24
+    1252:	29 f0       	breq	.+10     	; 0x125e <_Z14Refund_PaymentPKhjjPj+0x8a>
+    1254:	86 e9       	ldi	r24, 0x96	; 150
+    1256:	90 e0       	ldi	r25, 0x00	; 0
+    1258:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    125c:	d2 cf       	rjmp	.-92     	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    125e:	0e 94 6b 03 	call	0x6d6	; 0x6d6 <_Z12RFID_ReadUIDv>
+    1262:	88 23       	and	r24, r24
+    1264:	39 f0       	breq	.+14     	; 0x1274 <_Z14Refund_PaymentPKhjjPj+0xa0>
+    1266:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+    126a:	86 e9       	ldi	r24, 0x96	; 150
+    126c:	90 e0       	ldi	r25, 0x00	; 0
+    126e:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1272:	c7 cf       	rjmp	.-114    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    1274:	91 2c       	mov	r9, r1
+    1276:	83 e0       	ldi	r24, 0x03	; 3
+    1278:	89 15       	cp	r24, r9
+    127a:	18 f1       	brcs	.+70     	; 0x12c2 <_Z14Refund_PaymentPKhjjPj+0xee>
+    127c:	89 2d       	mov	r24, r9
+    127e:	90 e0       	ldi	r25, 0x00	; 0
+    1280:	fc 01       	movw	r30, r24
+    1282:	e1 5d       	subi	r30, 0xD1	; 209
+    1284:	fc 4f       	sbci	r31, 0xFC	; 252
+    1286:	20 81       	ld	r18, Z
+    1288:	f8 01       	movw	r30, r16
+    128a:	e8 0f       	add	r30, r24
+    128c:	f9 1f       	adc	r31, r25
+    128e:	80 81       	ld	r24, Z
+    1290:	28 17       	cp	r18, r24
+    1292:	a9 f0       	breq	.+42     	; 0x12be <_Z14Refund_PaymentPKhjjPj+0xea>
+    1294:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    1298:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    129c:	89 eb       	ldi	r24, 0xB9	; 185
+    129e:	90 e0       	ldi	r25, 0x00	; 0
+    12a0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    12a4:	61 e0       	ldi	r22, 0x01	; 1
+    12a6:	80 e0       	ldi	r24, 0x00	; 0
+    12a8:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    12ac:	84 ec       	ldi	r24, 0xC4	; 196
+    12ae:	90 e0       	ldi	r25, 0x00	; 0
+    12b0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    12b4:	84 e8       	ldi	r24, 0x84	; 132
+    12b6:	93 e0       	ldi	r25, 0x03	; 3
+    12b8:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    12bc:	02 c0       	rjmp	.+4      	; 0x12c2 <_Z14Refund_PaymentPKhjjPj+0xee>
+    12be:	93 94       	inc	r9
+    12c0:	da cf       	rjmp	.-76     	; 0x1276 <_Z14Refund_PaymentPKhjjPj+0xa2>
+    12c2:	e4 e0       	ldi	r30, 0x04	; 4
+    12c4:	9e 12       	cpse	r9, r30
+    12c6:	9d cf       	rjmp	.-198    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    12c8:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    12cc:	82 ed       	ldi	r24, 0xD2	; 210
+    12ce:	90 e0       	ldi	r25, 0x00	; 0
+    12d0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    12d4:	61 e0       	ldi	r22, 0x01	; 1
+    12d6:	80 e0       	ldi	r24, 0x00	; 0
+    12d8:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    12dc:	8f ed       	ldi	r24, 0xDF	; 223
+    12de:	90 e0       	ldi	r25, 0x00	; 0
+    12e0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    12e4:	84 e0       	ldi	r24, 0x04	; 4
+    12e6:	0e 94 31 04 	call	0x862	; 0x862 <_Z19MIFARE_Authenticateh>
+    12ea:	88 23       	and	r24, r24
+    12ec:	c9 f0       	breq	.+50     	; 0x1320 <_Z14Refund_PaymentPKhjjPj+0x14c>
+    12ee:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    12f2:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    12f6:	8e ee       	ldi	r24, 0xEE	; 238
+    12f8:	90 e0       	ldi	r25, 0x00	; 0
+    12fa:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    12fe:	61 e0       	ldi	r22, 0x01	; 1
+    1300:	80 e0       	ldi	r24, 0x00	; 0
+    1302:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    1306:	8b ef       	ldi	r24, 0xFB	; 251
+    1308:	90 e0       	ldi	r25, 0x00	; 0
+    130a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    130e:	8f e1       	ldi	r24, 0x1F	; 31
+    1310:	90 e0       	ldi	r25, 0x00	; 0
+    1312:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    1316:	8c eb       	ldi	r24, 0xBC	; 188
+    1318:	92 e0       	ldi	r25, 0x02	; 2
+    131a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    131e:	71 cf       	rjmp	.-286    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    1320:	be 01       	movw	r22, r28
+    1322:	6f 5f       	subi	r22, 0xFF	; 255
+    1324:	7f 4f       	sbci	r23, 0xFF	; 255
+    1326:	84 e0       	ldi	r24, 0x04	; 4
+    1328:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+    132c:	88 23       	and	r24, r24
+    132e:	c9 f0       	breq	.+50     	; 0x1362 <_Z14Refund_PaymentPKhjjPj+0x18e>
+    1330:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    1334:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    1338:	8e ee       	ldi	r24, 0xEE	; 238
+    133a:	90 e0       	ldi	r25, 0x00	; 0
+    133c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1340:	61 e0       	ldi	r22, 0x01	; 1
+    1342:	80 e0       	ldi	r24, 0x00	; 0
+    1344:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    1348:	8b ef       	ldi	r24, 0xFB	; 251
+    134a:	90 e0       	ldi	r25, 0x00	; 0
+    134c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1350:	80 e2       	ldi	r24, 0x20	; 32
+    1352:	90 e0       	ldi	r25, 0x00	; 0
+    1354:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    1358:	8c eb       	ldi	r24, 0xBC	; 188
+    135a:	92 e0       	ldi	r25, 0x02	; 2
+    135c:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1360:	50 cf       	rjmp	.-352    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    1362:	89 81       	ldd	r24, Y+1	; 0x01
+    1364:	82 34       	cpi	r24, 0x42	; 66
+    1366:	19 f4       	brne	.+6      	; 0x136e <_Z14Refund_PaymentPKhjjPj+0x19a>
+    1368:	8a 81       	ldd	r24, Y+2	; 0x02
+    136a:	8c 34       	cpi	r24, 0x4C	; 76
+    136c:	c9 f0       	breq	.+50     	; 0x13a0 <_Z14Refund_PaymentPKhjjPj+0x1cc>
+    136e:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    1372:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    1376:	80 e0       	ldi	r24, 0x00	; 0
+    1378:	91 e0       	ldi	r25, 0x01	; 1
+    137a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    137e:	61 e0       	ldi	r22, 0x01	; 1
+    1380:	80 e0       	ldi	r24, 0x00	; 0
+    1382:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    1386:	8b ef       	ldi	r24, 0xFB	; 251
+    1388:	90 e0       	ldi	r25, 0x00	; 0
+    138a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    138e:	81 e2       	ldi	r24, 0x21	; 33
+    1390:	90 e0       	ldi	r25, 0x00	; 0
+    1392:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    1396:	84 e8       	ldi	r24, 0x84	; 132
+    1398:	93 e0       	ldi	r25, 0x03	; 3
+    139a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    139e:	31 cf       	rjmp	.-414    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    13a0:	8b 81       	ldd	r24, Y+3	; 0x03
+    13a2:	90 e0       	ldi	r25, 0x00	; 0
+    13a4:	98 2f       	mov	r25, r24
+    13a6:	88 27       	eor	r24, r24
+    13a8:	2c 81       	ldd	r18, Y+4	; 0x04
+    13aa:	82 2b       	or	r24, r18
+    13ac:	8e 15       	cp	r24, r14
+    13ae:	9f 05       	cpc	r25, r15
+    13b0:	31 f4       	brne	.+12     	; 0x13be <_Z14Refund_PaymentPKhjjPj+0x1ea>
+    13b2:	f5 01       	movw	r30, r10
+    13b4:	f1 82       	std	Z+1, r15	; 0x01
+    13b6:	e0 82       	st	Z, r14
+    13b8:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    13bc:	ab c0       	rjmp	.+342    	; 0x1514 <_Z14Refund_PaymentPKhjjPj+0x340>
+    13be:	8c 15       	cp	r24, r12
+    13c0:	9d 05       	cpc	r25, r13
+    13c2:	a9 f0       	breq	.+42     	; 0x13ee <_Z14Refund_PaymentPKhjjPj+0x21a>
+    13c4:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    13c8:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    13cc:	80 e1       	ldi	r24, 0x10	; 16
+    13ce:	91 e0       	ldi	r25, 0x01	; 1
+    13d0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    13d4:	61 e0       	ldi	r22, 0x01	; 1
+    13d6:	80 e0       	ldi	r24, 0x00	; 0
+    13d8:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    13dc:	80 e2       	ldi	r24, 0x20	; 32
+    13de:	91 e0       	ldi	r25, 0x01	; 1
+    13e0:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    13e4:	88 ee       	ldi	r24, 0xE8	; 232
+    13e6:	93 e0       	ldi	r25, 0x03	; 3
+    13e8:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    13ec:	0a cf       	rjmp	.-492    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    13ee:	fb 82       	std	Y+3, r15	; 0x03
+    13f0:	ec 82       	std	Y+4, r14	; 0x04
+    13f2:	85 e0       	ldi	r24, 0x05	; 5
+    13f4:	90 e0       	ldi	r25, 0x00	; 0
+    13f6:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    13fa:	be 01       	movw	r22, r28
+    13fc:	6f 5f       	subi	r22, 0xFF	; 255
+    13fe:	7f 4f       	sbci	r23, 0xFF	; 255
+    1400:	84 e0       	ldi	r24, 0x04	; 4
+    1402:	0e 94 4d 05 	call	0xa9a	; 0xa9a <_Z12MIFARE_WritehPh>
+    1406:	98 2e       	mov	r9, r24
+    1408:	88 23       	and	r24, r24
+    140a:	b1 f1       	breq	.+108    	; 0x1478 <_Z14Refund_PaymentPKhjjPj+0x2a4>
+    140c:	be 01       	movw	r22, r28
+    140e:	6f 5e       	subi	r22, 0xEF	; 239
+    1410:	7f 4f       	sbci	r23, 0xFF	; 255
+    1412:	84 e0       	ldi	r24, 0x04	; 4
+    1414:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+    1418:	81 11       	cpse	r24, r1
+    141a:	15 c0       	rjmp	.+42     	; 0x1446 <_Z14Refund_PaymentPKhjjPj+0x272>
+    141c:	8b 89       	ldd	r24, Y+19	; 0x13
+    141e:	90 e0       	ldi	r25, 0x00	; 0
+    1420:	98 2f       	mov	r25, r24
+    1422:	88 27       	eor	r24, r24
+    1424:	2c 89       	ldd	r18, Y+20	; 0x14
+    1426:	82 2b       	or	r24, r18
+    1428:	29 89       	ldd	r18, Y+17	; 0x11
+    142a:	22 34       	cpi	r18, 0x42	; 66
+    142c:	61 f4       	brne	.+24     	; 0x1446 <_Z14Refund_PaymentPKhjjPj+0x272>
+    142e:	2a 89       	ldd	r18, Y+18	; 0x12
+    1430:	2c 34       	cpi	r18, 0x4C	; 76
+    1432:	49 f4       	brne	.+18     	; 0x1446 <_Z14Refund_PaymentPKhjjPj+0x272>
+    1434:	e8 16       	cp	r14, r24
+    1436:	f9 06       	cpc	r15, r25
+    1438:	31 f4       	brne	.+12     	; 0x1446 <_Z14Refund_PaymentPKhjjPj+0x272>
+    143a:	f5 01       	movw	r30, r10
+    143c:	f1 82       	std	Z+1, r15	; 0x01
+    143e:	e0 82       	st	Z, r14
+    1440:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    1444:	67 c0       	rjmp	.+206    	; 0x1514 <_Z14Refund_PaymentPKhjjPj+0x340>
+    1446:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    144a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    144e:	8e ee       	ldi	r24, 0xEE	; 238
+    1450:	90 e0       	ldi	r25, 0x00	; 0
+    1452:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1456:	61 e0       	ldi	r22, 0x01	; 1
+    1458:	80 e0       	ldi	r24, 0x00	; 0
+    145a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    145e:	8b ef       	ldi	r24, 0xFB	; 251
+    1460:	90 e0       	ldi	r25, 0x00	; 0
+    1462:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1466:	89 2d       	mov	r24, r9
+    1468:	90 e0       	ldi	r25, 0x00	; 0
+    146a:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    146e:	80 e2       	ldi	r24, 0x20	; 32
+    1470:	93 e0       	ldi	r25, 0x03	; 3
+    1472:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1476:	c5 ce       	rjmp	.-630    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    1478:	be 01       	movw	r22, r28
+    147a:	6f 5e       	subi	r22, 0xEF	; 239
+    147c:	7f 4f       	sbci	r23, 0xFF	; 255
+    147e:	84 e0       	ldi	r24, 0x04	; 4
+    1480:	0e 94 d8 04 	call	0x9b0	; 0x9b0 <_Z11MIFARE_ReadhPh>
+    1484:	88 23       	and	r24, r24
+    1486:	c9 f0       	breq	.+50     	; 0x14ba <_Z14Refund_PaymentPKhjjPj+0x2e6>
+    1488:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    148c:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    1490:	8e ee       	ldi	r24, 0xEE	; 238
+    1492:	90 e0       	ldi	r25, 0x00	; 0
+    1494:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1498:	61 e0       	ldi	r22, 0x01	; 1
+    149a:	80 e0       	ldi	r24, 0x00	; 0
+    149c:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    14a0:	8b ef       	ldi	r24, 0xFB	; 251
+    14a2:	90 e0       	ldi	r25, 0x00	; 0
+    14a4:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    14a8:	83 e2       	ldi	r24, 0x23	; 35
+    14aa:	90 e0       	ldi	r25, 0x00	; 0
+    14ac:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    14b0:	80 e2       	ldi	r24, 0x20	; 32
+    14b2:	93 e0       	ldi	r25, 0x03	; 3
+    14b4:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    14b8:	a4 ce       	rjmp	.-696    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    14ba:	89 89       	ldd	r24, Y+17	; 0x11
+    14bc:	82 34       	cpi	r24, 0x42	; 66
+    14be:	61 f4       	brne	.+24     	; 0x14d8 <_Z14Refund_PaymentPKhjjPj+0x304>
+    14c0:	8a 89       	ldd	r24, Y+18	; 0x12
+    14c2:	8c 34       	cpi	r24, 0x4C	; 76
+    14c4:	49 f4       	brne	.+18     	; 0x14d8 <_Z14Refund_PaymentPKhjjPj+0x304>
+    14c6:	8b 89       	ldd	r24, Y+19	; 0x13
+    14c8:	90 e0       	ldi	r25, 0x00	; 0
+    14ca:	98 2f       	mov	r25, r24
+    14cc:	88 27       	eor	r24, r24
+    14ce:	2c 89       	ldd	r18, Y+20	; 0x14
+    14d0:	82 2b       	or	r24, r18
+    14d2:	e8 16       	cp	r14, r24
+    14d4:	f9 06       	cpc	r15, r25
+    14d6:	c9 f0       	breq	.+50     	; 0x150a <_Z14Refund_PaymentPKhjjPj+0x336>
+    14d8:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    14dc:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    14e0:	8e ee       	ldi	r24, 0xEE	; 238
+    14e2:	90 e0       	ldi	r25, 0x00	; 0
+    14e4:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    14e8:	61 e0       	ldi	r22, 0x01	; 1
+    14ea:	80 e0       	ldi	r24, 0x00	; 0
+    14ec:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    14f0:	8b ef       	ldi	r24, 0xFB	; 251
+    14f2:	90 e0       	ldi	r25, 0x00	; 0
+    14f4:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    14f8:	83 e2       	ldi	r24, 0x23	; 35
+    14fa:	90 e0       	ldi	r25, 0x00	; 0
+    14fc:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+    1500:	80 e2       	ldi	r24, 0x20	; 32
+    1502:	93 e0       	ldi	r25, 0x03	; 3
+    1504:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1508:	7c ce       	rjmp	.-776    	; 0x1202 <_Z14Refund_PaymentPKhjjPj+0x2e>
+    150a:	f5 01       	movw	r30, r10
+    150c:	f1 82       	std	Z+1, r15	; 0x01
+    150e:	e0 82       	st	Z, r14
+    1510:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+    1514:	a0 96       	adiw	r28, 0x20	; 32
+    1516:	0f b6       	in	r0, 0x3f	; 63
+    1518:	f8 94       	cli
+    151a:	de bf       	out	0x3e, r29	; 62
+    151c:	0f be       	out	0x3f, r0	; 63
+    151e:	cd bf       	out	0x3d, r28	; 61
+    1520:	df 91       	pop	r29
+    1522:	cf 91       	pop	r28
+    1524:	1f 91       	pop	r17
+    1526:	0f 91       	pop	r16
+    1528:	ff 90       	pop	r15
+    152a:	ef 90       	pop	r14
+    152c:	df 90       	pop	r13
+    152e:	cf 90       	pop	r12
+    1530:	bf 90       	pop	r11
+    1532:	af 90       	pop	r10
+    1534:	9f 90       	pop	r9
+    1536:	08 95       	ret
+
+00001538 <_Z18waitForCardRemovalv>:
+    1538:	cf 93       	push	r28
+    153a:	c0 e0       	ldi	r28, 0x00	; 0
+    153c:	c3 30       	cpi	r28, 0x03	; 3
+    153e:	b0 f4       	brcc	.+44     	; 0x156c <_Z18waitForCardRemovalv+0x34>
+    1540:	0e 94 b9 02 	call	0x572	; 0x572 <_Z10RC522_Initv>
+    1544:	88 23       	and	r24, r24
+    1546:	31 f0       	breq	.+12     	; 0x1554 <_Z18waitForCardRemovalv+0x1c>
+    1548:	84 e6       	ldi	r24, 0x64	; 100
+    154a:	90 e0       	ldi	r25, 0x00	; 0
+    154c:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    1550:	c0 e0       	ldi	r28, 0x00	; 0
+    1552:	f4 cf       	rjmp	.-24     	; 0x153c <_Z18waitForCardRemovalv+0x4>
+    1554:	0e 94 2f 03 	call	0x65e	; 0x65e <_Z12RFID_Requestv>
+    1558:	88 23       	and	r24, r24
+    155a:	11 f0       	breq	.+4      	; 0x1560 <_Z18waitForCardRemovalv+0x28>
+    155c:	cf 5f       	subi	r28, 0xFF	; 255
+    155e:	01 c0       	rjmp	.+2      	; 0x1562 <_Z18waitForCardRemovalv+0x2a>
+    1560:	c0 e0       	ldi	r28, 0x00	; 0
+    1562:	84 e6       	ldi	r24, 0x64	; 100
+    1564:	90 e0       	ldi	r25, 0x00	; 0
+    1566:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+    156a:	e8 cf       	rjmp	.-48     	; 0x153c <_Z18waitForCardRemovalv+0x4>
+    156c:	0e 94 b9 02 	call	0x572	; 0x572 <_Z10RC522_Initv>
+    1570:	cf 91       	pop	r28
+    1572:	08 95       	ret
+
+00001574 <_Z9showReadyv>:
+void showReady(void)
+{
+    /*
+       Slot-selection/idle state must never drive a servo.
+    */
+    Disconnect_All_Motors();
+    1574:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+    showSlotSelection();
+    1578:	0e 94 2d 07 	call	0xe5a	; 0xe5a <_Z17showSlotSelectionv>
+    157c:	08 95       	ret
+
+0000157e <_Z22showReaderErrorAndStopv>:
+}
+
+
+void showReaderErrorAndStop(void)
+{
+    LCD_Clear();
+    157e:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    LCD_Print("RC522 ERROR");
+    1582:	8e e2       	ldi	r24, 0x2E	; 46
+    1584:	91 e0       	ldi	r25, 0x01	; 1
+    1586:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    LCD_SetCursor(0, 1);
+    158a:	61 e0       	ldi	r22, 0x01	; 1
+    158c:	80 e0       	ldi	r24, 0x00	; 0
+    158e:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    LCD_Print("Reset circuit");
+    1592:	8a e3       	ldi	r24, 0x3A	; 58
+    1594:	91 e0       	ldi	r25, 0x01	; 1
+    1596:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    159a:	ff cf       	rjmp	.-2      	; 0x159a <_Z22showReaderErrorAndStopv+0x1c>
+
+0000159c <_Z17resetAndShowReadyv>:
+{
+    /*
+       waitForCardRemoval() already leaves the reader freshly initialized.
+       Do not reset it a second time here.
+    */
+    showReady();
+    159c:	0e 94 ba 0a 	call	0x1574	; 0x1574 <_Z9showReadyv>
+    15a0:	08 95       	ret
+
+000015a2 <main>:
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+int main(void)
+{
+    15a2:	cf 93       	push	r28
+    15a4:	df 93       	push	r29
+    15a6:	cd b7       	in	r28, 0x3d	; 61
+    15a8:	de b7       	in	r29, 0x3e	; 62
+    15aa:	2a 97       	sbiw	r28, 0x0a	; 10
+    15ac:	0f b6       	in	r0, 0x3f	; 63
+    15ae:	f8 94       	cli
+    15b0:	de bf       	out	0x3e, r29	; 62
+    15b2:	0f be       	out	0x3f, r0	; 63
+    15b4:	cd bf       	out	0x3d, r28	; 61
+    uint8_t paymentStatus;
+    uint8_t dispenseStatus;
+    uint8_t payerUid[4];
+    uint8_t i;
+
+    DDRA &= ~((1 << SLOT1_TOUCH_PIN) | (1 << SLOT2_TOUCH_PIN));
+    15b6:	8a b3       	in	r24, 0x1a	; 26
+    15b8:	8c 7f       	andi	r24, 0xFC	; 252
+    15ba:	8a bb       	out	0x1a, r24	; 26
+    PORTA &= ~((1 << SLOT1_TOUCH_PIN) | (1 << SLOT2_TOUCH_PIN));
+    15bc:	8b b3       	in	r24, 0x1b	; 27
+    15be:	8c 7f       	andi	r24, 0xFC	; 252
+    15c0:	8b bb       	out	0x1b, r24	; 27
+
+    /* Dispenser hardware */
+    Servo_PWM_Init();
+    15c2:	0e 94 fb 07 	call	0xff6	; 0xff6 <_Z14Servo_PWM_Initv>
+    Ultrasonic_Init();
+    15c6:	0e 94 50 08 	call	0x10a0	; 0x10a0 <_Z15Ultrasonic_Initv>
+
+    DDRD |= (1 << SONAR_LED) | (1 << DISPENSE_LED);
+    15ca:	81 b3       	in	r24, 0x11	; 17
+    15cc:	80 6c       	ori	r24, 0xC0	; 192
+    15ce:	81 bb       	out	0x11, r24	; 17
+    PORTD &= ~((1 << SONAR_LED) | (1 << DISPENSE_LED));
+    15d0:	82 b3       	in	r24, 0x12	; 18
+    15d2:	8f 73       	andi	r24, 0x3F	; 63
+    15d4:	82 bb       	out	0x12, r24	; 18
+
+    /* RFID + LCD hardware */
+    SPI_Init();
+    15d6:	0e 94 72 01 	call	0x2e4	; 0x2e4 <_Z8SPI_Initv>
+    TWI_Init();
+    15da:	0e 94 57 00 	call	0xae	; 0xae <_Z8TWI_Initv>
+    LCD_Init();
+    15de:	0e 94 c4 00 	call	0x188	; 0x188 <_Z8LCD_Initv>
+    /*
+       Timer1 overflow interrupt is normally disabled.
+       Global interrupts are enabled so Dispense_Product() can enable
+       the Timer1 overflow source only during motor operation.
+    */
+    sei();
+    15e2:	78 94       	sei
+
+    LCD_Clear();
+    15e4:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+    LCD_Print("VENDING READY");
+    15e8:	88 e4       	ldi	r24, 0x48	; 72
+    15ea:	91 e0       	ldi	r25, 0x01	; 1
+    15ec:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    LCD_SetCursor(0, 1);
+    15f0:	61 e0       	ldi	r22, 0x01	; 1
+    15f2:	80 e0       	ldi	r24, 0x00	; 0
+    15f4:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+    LCD_Print("2 PRODUCTS");
+    15f8:	86 e5       	ldi	r24, 0x56	; 86
+    15fa:	91 e0       	ldi	r25, 0x01	; 1
+    15fc:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+    delay_ms(1200);
+    1600:	80 eb       	ldi	r24, 0xB0	; 176
+    1602:	94 e0       	ldi	r25, 0x04	; 4
+    1604:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+    if (RC522_Init() != STATUS_OK)
+    1608:	0e 94 b9 02 	call	0x572	; 0x572 <_Z10RC522_Initv>
+    160c:	81 11       	cpse	r24, r1
+    {
+        showReaderErrorAndStop();
+    160e:	0e 94 bf 0a 	call	0x157e	; 0x157e <_Z22showReaderErrorAndStopv>
+    }
+
+    showReady();
+    1612:	0e 94 ba 0a 	call	0x1574	; 0x1574 <_Z9showReadyv>
+
+    while (1)
+    {
+        /* Every new transaction begins with product selection. */
+        selectedSlot = waitForSlotSelection();
+    1616:	0e 94 40 07 	call	0xe80	; 0xe80 <_Z20waitForSlotSelectionv>
+    161a:	08 2f       	mov	r16, r24
+        selectedPrice = GetSlotPrice(selectedSlot);
+    161c:	0e 94 1f 07 	call	0xe3e	; 0xe3e <_Z12GetSlotPriceh>
+    1620:	7c 01       	movw	r14, r24
+
+        LCD_Clear();
+    1622:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        if (selectedSlot == SLOT_1) LCD_Print("SLOT 1 SELECTED");
+    1626:	01 30       	cpi	r16, 0x01	; 1
+    1628:	29 f4       	brne	.+10     	; 0x1634 <main+0x92>
+    162a:	81 e6       	ldi	r24, 0x61	; 97
+    162c:	91 e0       	ldi	r25, 0x01	; 1
+    162e:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1632:	04 c0       	rjmp	.+8      	; 0x163c <main+0x9a>
+        else                        LCD_Print("SLOT 2 SELECTED");
+    1634:	81 e7       	ldi	r24, 0x71	; 113
+    1636:	91 e0       	ldi	r25, 0x01	; 1
+    1638:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_SetCursor(0, 1);
+    163c:	61 e0       	ldi	r22, 0x01	; 1
+    163e:	80 e0       	ldi	r24, 0x00	; 0
+    1640:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Price:");
+    1644:	81 e8       	ldi	r24, 0x81	; 129
+    1646:	91 e0       	ldi	r25, 0x01	; 1
+    1648:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_PrintNumber(selectedPrice);
+    164c:	c7 01       	movw	r24, r14
+    164e:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+        LCD_Print(" Tk");
+    1652:	88 e8       	ldi	r24, 0x88	; 136
+    1654:	91 e0       	ldi	r25, 0x01	; 1
+    1656:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        delay_ms(1200);
+    165a:	80 eb       	ldi	r24, 0xB0	; 176
+    165c:	94 e0       	ldi	r25, 0x04	; 4
+    165e:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+        /*
+           Start every RFID payment phase from a clean reader state.
+           This is safe here because no card transaction has started yet.
+        */
+        if (RC522_Init() != STATUS_OK)
+    1662:	0e 94 b9 02 	call	0x572	; 0x572 <_Z10RC522_Initv>
+    1666:	81 11       	cpse	r24, r1
+        {
+            showReaderErrorAndStop();
+    1668:	0e 94 bf 0a 	call	0x157e	; 0x157e <_Z22showReaderErrorAndStopv>
+        }
+
+        /*
+           Keep both servo outputs completely quiet while scanning.
+        */
+        Disconnect_All_Motors();
+    166c:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+
+        LCD_Clear();
+    1670:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_Print("Scan RFID...");
+    1674:	8c e8       	ldi	r24, 0x8C	; 140
+    1676:	91 e0       	ldi	r25, 0x01	; 1
+    1678:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_SetCursor(0, 1);
+    167c:	61 e0       	ldi	r22, 0x01	; 1
+    167e:	80 e0       	ldi	r24, 0x00	; 0
+    1680:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        if (selectedSlot == SLOT_1) LCD_Print("Slot 1");
+    1684:	01 30       	cpi	r16, 0x01	; 1
+    1686:	29 f4       	brne	.+10     	; 0x1692 <main+0xf0>
+    1688:	89 e9       	ldi	r24, 0x99	; 153
+    168a:	91 e0       	ldi	r25, 0x01	; 1
+    168c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1690:	04 c0       	rjmp	.+8      	; 0x169a <main+0xf8>
+        else                        LCD_Print("Slot 2");
+    1692:	80 ea       	ldi	r24, 0xA0	; 160
+    1694:	91 e0       	ldi	r25, 0x01	; 1
+    1696:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        while (RFID_Request() != STATUS_OK)
+    169a:	0e 94 2f 03 	call	0x65e	; 0x65e <_Z12RFID_Requestv>
+    169e:	88 23       	and	r24, r24
+    16a0:	39 f0       	breq	.+14     	; 0x16b0 <main+0x10e>
+        {
+            Disconnect_All_Motors();
+    16a2:	0e 94 d1 07 	call	0xfa2	; 0xfa2 <_Z21Disconnect_All_Motorsv>
+            delay_ms(10);
+    16a6:	8a e0       	ldi	r24, 0x0A	; 10
+    16a8:	90 e0       	ldi	r25, 0x00	; 0
+    16aa:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+        LCD_Print("Scan RFID...");
+        LCD_SetCursor(0, 1);
+        if (selectedSlot == SLOT_1) LCD_Print("Slot 1");
+        else                        LCD_Print("Slot 2");
+
+        while (RFID_Request() != STATUS_OK)
+    16ae:	f5 cf       	rjmp	.-22     	; 0x169a <main+0xf8>
+        {
+            Disconnect_All_Motors();
+            delay_ms(10);
+        }
+
+        if (RFID_ReadUID() != STATUS_OK)
+    16b0:	0e 94 6b 03 	call	0x6d6	; 0x6d6 <_Z12RFID_ReadUIDv>
+    16b4:	88 23       	and	r24, r24
+    16b6:	59 f0       	breq	.+22     	; 0x16ce <main+0x12c>
+        {
+            MIFARE_StopCrypto1();
+    16b8:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+            RC522_PrepareNewCard();
+    16bc:	0e 94 e0 05 	call	0xbc0	; 0xbc0 <_Z20RC522_PrepareNewCardv>
+            delay_ms(100);
+    16c0:	84 e6       	ldi	r24, 0x64	; 100
+    16c2:	90 e0       	ldi	r25, 0x00	; 0
+    16c4:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+            showReady();
+    16c8:	0e 94 ba 0a 	call	0x1574	; 0x1574 <_Z9showReadyv>
+            continue;
+    16cc:	a4 cf       	rjmp	.-184    	; 0x1616 <main+0x74>
+    16ce:	20 e0       	ldi	r18, 0x00	; 0
+
+        /*
+           Save the exact UID that entered this purchase.
+           Only this card can receive a timeout refund.
+        */
+        for (i = 0; i < 4; i++)
+    16d0:	24 30       	cpi	r18, 0x04	; 4
+    16d2:	78 f4       	brcc	.+30     	; 0x16f2 <main+0x150>
+        {
+            payerUid[i] = uid[i];
+    16d4:	82 2f       	mov	r24, r18
+    16d6:	90 e0       	ldi	r25, 0x00	; 0
+    16d8:	fc 01       	movw	r30, r24
+    16da:	e1 5d       	subi	r30, 0xD1	; 209
+    16dc:	fc 4f       	sbci	r31, 0xFC	; 252
+    16de:	30 81       	ld	r19, Z
+    16e0:	e7 e0       	ldi	r30, 0x07	; 7
+    16e2:	f0 e0       	ldi	r31, 0x00	; 0
+    16e4:	ec 0f       	add	r30, r28
+    16e6:	fd 1f       	adc	r31, r29
+    16e8:	e8 0f       	add	r30, r24
+    16ea:	f9 1f       	adc	r31, r25
+    16ec:	30 83       	st	Z, r19
+
+        /*
+           Save the exact UID that entered this purchase.
+           Only this card can receive a timeout refund.
+        */
+        for (i = 0; i < 4; i++)
+    16ee:	2f 5f       	subi	r18, 0xFF	; 255
+    16f0:	ef cf       	rjmp	.-34     	; 0x16d0 <main+0x12e>
+        {
+            payerUid[i] = uid[i];
+        }
+
+        LCD_Clear();
+    16f2:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_SetCursor(0, 0);
+    16f6:	60 e0       	ldi	r22, 0x00	; 0
+    16f8:	80 e0       	ldi	r24, 0x00	; 0
+    16fa:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Reading card...");
+    16fe:	87 ea       	ldi	r24, 0xA7	; 167
+    1700:	91 e0       	ldi	r25, 0x01	; 1
+    1702:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        if (readBalance(&balance) != STATUS_OK)
+    1706:	ce 01       	movw	r24, r28
+    1708:	01 96       	adiw	r24, 0x01	; 1
+    170a:	0e 94 38 06 	call	0xc70	; 0xc70 <_Z11readBalancePj>
+    170e:	88 23       	and	r24, r24
+    1710:	39 f1       	breq	.+78     	; 0x1760 <main+0x1be>
+        {
+            LCD_Clear();
+    1712:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("READ FAILED");
+    1716:	87 eb       	ldi	r24, 0xB7	; 183
+    1718:	91 e0       	ldi	r25, 0x01	; 1
+    171a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    171e:	61 e0       	ldi	r22, 0x01	; 1
+    1720:	80 e0       	ldi	r24, 0x00	; 0
+    1722:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Try again");
+    1726:	83 ec       	ldi	r24, 0xC3	; 195
+    1728:	91 e0       	ldi	r25, 0x01	; 1
+    172a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            delay_ms(1500);
+    172e:	8c ed       	ldi	r24, 0xDC	; 220
+    1730:	95 e0       	ldi	r25, 0x05	; 5
+    1732:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+            RFID_Halt();
+    1736:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+
+            LCD_Clear();
+    173a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    173e:	8d ec       	ldi	r24, 0xCD	; 205
+    1740:	91 e0       	ldi	r25, 0x01	; 1
+    1742:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1746:	61 e0       	ldi	r22, 0x01	; 1
+    1748:	80 e0       	ldi	r24, 0x00	; 0
+    174a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Then try again");
+    174e:	89 ed       	ldi	r24, 0xD9	; 217
+    1750:	91 e0       	ldi	r25, 0x01	; 1
+    1752:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    1756:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    175a:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+            continue;
+    175e:	5b cf       	rjmp	.-330    	; 0x1616 <main+0x74>
+        }
+
+        LCD_Clear();
+    1760:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_SetCursor(0, 0);
+    1764:	60 e0       	ldi	r22, 0x00	; 0
+    1766:	80 e0       	ldi	r24, 0x00	; 0
+    1768:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Balance:");
+    176c:	88 ee       	ldi	r24, 0xE8	; 232
+    176e:	91 e0       	ldi	r25, 0x01	; 1
+    1770:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_PrintNumber(balance);
+    1774:	89 81       	ldd	r24, Y+1	; 0x01
+    1776:	9a 81       	ldd	r25, Y+2	; 0x02
+    1778:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+        LCD_Print(" Tk");
+    177c:	88 e8       	ldi	r24, 0x88	; 136
+    177e:	91 e0       	ldi	r25, 0x01	; 1
+    1780:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        LCD_SetCursor(0, 1);
+    1784:	61 e0       	ldi	r22, 0x01	; 1
+    1786:	80 e0       	ldi	r24, 0x00	; 0
+    1788:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Price:");
+    178c:	81 e8       	ldi	r24, 0x81	; 129
+    178e:	91 e0       	ldi	r25, 0x01	; 1
+    1790:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_PrintNumber(selectedPrice);
+    1794:	c7 01       	movw	r24, r14
+    1796:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+        LCD_Print(" Tk");
+    179a:	88 e8       	ldi	r24, 0x88	; 136
+    179c:	91 e0       	ldi	r25, 0x01	; 1
+    179e:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        delay_ms(1500);
+    17a2:	8c ed       	ldi	r24, 0xDC	; 220
+    17a4:	95 e0       	ldi	r25, 0x05	; 5
+    17a6:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+        if (balance < selectedPrice)
+    17aa:	89 81       	ldd	r24, Y+1	; 0x01
+    17ac:	9a 81       	ldd	r25, Y+2	; 0x02
+    17ae:	8e 15       	cp	r24, r14
+    17b0:	9f 05       	cpc	r25, r15
+    17b2:	78 f5       	brcc	.+94     	; 0x1812 <main+0x270>
+        {
+            LCD_Clear();
+    17b4:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("BALANCE LOW");
+    17b8:	81 ef       	ldi	r24, 0xF1	; 241
+    17ba:	91 e0       	ldi	r25, 0x01	; 1
+    17bc:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    17c0:	61 e0       	ldi	r22, 0x01	; 1
+    17c2:	80 e0       	ldi	r24, 0x00	; 0
+    17c4:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Have:");
+    17c8:	8d ef       	ldi	r24, 0xFD	; 253
+    17ca:	91 e0       	ldi	r25, 0x01	; 1
+    17cc:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_PrintNumber(balance);
+    17d0:	89 81       	ldd	r24, Y+1	; 0x01
+    17d2:	9a 81       	ldd	r25, Y+2	; 0x02
+    17d4:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+            LCD_Print(" Tk");
+    17d8:	88 e8       	ldi	r24, 0x88	; 136
+    17da:	91 e0       	ldi	r25, 0x01	; 1
+    17dc:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            delay_ms(2000);
+    17e0:	80 ed       	ldi	r24, 0xD0	; 208
+    17e2:	97 e0       	ldi	r25, 0x07	; 7
+    17e4:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+            RFID_Halt();
+    17e8:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+
+            LCD_Clear();
+    17ec:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    17f0:	8d ec       	ldi	r24, 0xCD	; 205
+    17f2:	91 e0       	ldi	r25, 0x01	; 1
+    17f4:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    17f8:	61 e0       	ldi	r22, 0x01	; 1
+    17fa:	80 e0       	ldi	r24, 0x00	; 0
+    17fc:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Low balance");
+    1800:	83 e0       	ldi	r24, 0x03	; 3
+    1802:	92 e0       	ldi	r25, 0x02	; 2
+    1804:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    1808:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    180c:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+            continue;
+    1810:	02 cf       	rjmp	.-508    	; 0x1616 <main+0x74>
+        }
+
+        LCD_Clear();
+    1812:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_SetCursor(0, 0);
+    1816:	60 e0       	ldi	r22, 0x00	; 0
+    1818:	80 e0       	ldi	r24, 0x00	; 0
+    181a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Price:");
+    181e:	81 e8       	ldi	r24, 0x81	; 129
+    1820:	91 e0       	ldi	r25, 0x01	; 1
+    1822:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_PrintNumber(selectedPrice);
+    1826:	c7 01       	movw	r24, r14
+    1828:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+        LCD_Print(" Tk");
+    182c:	88 e8       	ldi	r24, 0x88	; 136
+    182e:	91 e0       	ldi	r25, 0x01	; 1
+    1830:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        LCD_SetCursor(0, 1);
+    1834:	61 e0       	ldi	r22, 0x01	; 1
+    1836:	80 e0       	ldi	r24, 0x00	; 0
+    1838:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        if (selectedSlot == SLOT_1) LCD_Print("Touch S1 to BUY");
+    183c:	01 30       	cpi	r16, 0x01	; 1
+    183e:	29 f4       	brne	.+10     	; 0x184a <main+0x2a8>
+    1840:	8f e0       	ldi	r24, 0x0F	; 15
+    1842:	92 e0       	ldi	r25, 0x02	; 2
+    1844:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1848:	04 c0       	rjmp	.+8      	; 0x1852 <main+0x2b0>
+        else                        LCD_Print("Touch S2 to BUY");
+    184a:	8f e1       	ldi	r24, 0x1F	; 31
+    184c:	92 e0       	ldi	r25, 0x02	; 2
+    184e:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        if (!waitForPurchaseTouch(selectedSlot))
+    1852:	80 2f       	mov	r24, r16
+    1854:	0e 94 8c 07 	call	0xf18	; 0xf18 <_Z20waitForPurchaseTouchh>
+    1858:	81 11       	cpse	r24, r1
+    185a:	1f c0       	rjmp	.+62     	; 0x189a <main+0x2f8>
+        {
+            LCD_Clear();
+    185c:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("CANCELLED");
+    1860:	8f e2       	ldi	r24, 0x2F	; 47
+    1862:	92 e0       	ldi	r25, 0x02	; 2
+    1864:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            delay_ms(1200);
+    1868:	80 eb       	ldi	r24, 0xB0	; 176
+    186a:	94 e0       	ldi	r25, 0x04	; 4
+    186c:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+            RFID_Halt();
+    1870:	0e 94 f9 05 	call	0xbf2	; 0xbf2 <_Z9RFID_Haltv>
+
+            LCD_Clear();
+    1874:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    1878:	8d ec       	ldi	r24, 0xCD	; 205
+    187a:	91 e0       	ldi	r25, 0x01	; 1
+    187c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1880:	61 e0       	ldi	r22, 0x01	; 1
+    1882:	80 e0       	ldi	r24, 0x00	; 0
+    1884:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Cancelled");
+    1888:	89 e3       	ldi	r24, 0x39	; 57
+    188a:	92 e0       	ldi	r25, 0x02	; 2
+    188c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    1890:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    1894:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+            continue;
+    1898:	be ce       	rjmp	.-644    	; 0x1616 <main+0x74>
+        }
+
+        LCD_Clear();
+    189a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_Print("Processing...");
+    189e:	83 e4       	ldi	r24, 0x43	; 67
+    18a0:	92 e0       	ldi	r25, 0x02	; 2
+    18a2:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_SetCursor(0, 1);
+    18a6:	61 e0       	ldi	r22, 0x01	; 1
+    18a8:	80 e0       	ldi	r24, 0x00	; 0
+    18aa:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Keep card here");
+    18ae:	8f ed       	ldi	r24, 0xDF	; 223
+    18b0:	90 e0       	ldi	r25, 0x00	; 0
+    18b2:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        paymentStatus = processPayment(selectedPrice, &newBalance);
+    18b6:	be 01       	movw	r22, r28
+    18b8:	6d 5f       	subi	r22, 0xFD	; 253
+    18ba:	7f 4f       	sbci	r23, 0xFF	; 255
+    18bc:	c7 01       	movw	r24, r14
+    18be:	0e 94 8a 06 	call	0xd14	; 0xd14 <_Z14processPaymentjPj>
+    18c2:	18 2f       	mov	r17, r24
+
+        if (paymentStatus != STATUS_OK)
+    18c4:	88 23       	and	r24, r24
+    18c6:	a1 f1       	breq	.+104    	; 0x1930 <main+0x38e>
+        {
+            LCD_Clear();
+    18c8:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+
+            if (paymentStatus == PAY_ERR_LOW_BAL)
+    18cc:	10 31       	cpi	r17, 0x10	; 16
+    18ce:	29 f4       	brne	.+10     	; 0x18da <main+0x338>
+                LCD_Print("BALANCE LOW");
+    18d0:	81 ef       	ldi	r24, 0xF1	; 241
+    18d2:	91 e0       	ldi	r25, 0x01	; 1
+    18d4:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    18d8:	04 c0       	rjmp	.+8      	; 0x18e2 <main+0x340>
+            else
+                LCD_Print("PAYMENT FAILED");
+    18da:	81 e5       	ldi	r24, 0x51	; 81
+    18dc:	92 e0       	ldi	r25, 0x02	; 2
+    18de:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            LCD_SetCursor(0, 1);
+    18e2:	61 e0       	ldi	r22, 0x01	; 1
+    18e4:	80 e0       	ldi	r24, 0x00	; 0
+    18e6:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("ERR:");
+    18ea:	8b ef       	ldi	r24, 0xFB	; 251
+    18ec:	90 e0       	ldi	r25, 0x00	; 0
+    18ee:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_PrintNumber(paymentStatus);
+    18f2:	81 2f       	mov	r24, r17
+    18f4:	90 e0       	ldi	r25, 0x00	; 0
+    18f6:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+
+            delay_ms(2500);
+    18fa:	84 ec       	ldi	r24, 0xC4	; 196
+    18fc:	99 e0       	ldi	r25, 0x09	; 9
+    18fe:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+            MIFARE_StopCrypto1();
+    1902:	0e 94 db 05 	call	0xbb6	; 0xbb6 <_Z18MIFARE_StopCrypto1v>
+            RC522_PrepareNewCard();
+    1906:	0e 94 e0 05 	call	0xbc0	; 0xbc0 <_Z20RC522_PrepareNewCardv>
+
+            LCD_Clear();
+    190a:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    190e:	8d ec       	ldi	r24, 0xCD	; 205
+    1910:	91 e0       	ldi	r25, 0x01	; 1
+    1912:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1916:	61 e0       	ldi	r22, 0x01	; 1
+    1918:	80 e0       	ldi	r24, 0x00	; 0
+    191a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Then rescan");
+    191e:	80 e6       	ldi	r24, 0x60	; 96
+    1920:	92 e0       	ldi	r25, 0x02	; 2
+    1922:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    1926:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    192a:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+            continue;
+    192e:	73 ce       	rjmp	.-794    	; 0x1616 <main+0x74>
+        /*
+           PAYMENT HAS SUCCEEDED.
+           Always show the NEW balance first so the customer can see
+           exactly how much was deducted before dispensing begins.
+        */
+        LCD_Clear();
+    1930:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        LCD_Print("PAYMENT SUCCESS");
+    1934:	8c e6       	ldi	r24, 0x6C	; 108
+    1936:	92 e0       	ldi	r25, 0x02	; 2
+    1938:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_SetCursor(0, 1);
+    193c:	61 e0       	ldi	r22, 0x01	; 1
+    193e:	80 e0       	ldi	r24, 0x00	; 0
+    1940:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Balance:");
+    1944:	88 ee       	ldi	r24, 0xE8	; 232
+    1946:	91 e0       	ldi	r25, 0x01	; 1
+    1948:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_PrintNumber(newBalance);
+    194c:	8b 81       	ldd	r24, Y+3	; 0x03
+    194e:	9c 81       	ldd	r25, Y+4	; 0x04
+    1950:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+
+        delay_ms(1500);
+    1954:	8c ed       	ldi	r24, 0xDC	; 220
+    1956:	95 e0       	ldi	r25, 0x05	; 5
+    1958:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+        /*
+           Start dispensing only after the updated balance has been shown.
+           processPayment() has already committed and verified this balance.
+        */
+        LCD_Clear();
+    195c:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+        if (selectedSlot == SLOT_1) LCD_Print("DISPENSING S1");
+    1960:	01 30       	cpi	r16, 0x01	; 1
+    1962:	29 f4       	brne	.+10     	; 0x196e <main+0x3cc>
+    1964:	8c e7       	ldi	r24, 0x7C	; 124
+    1966:	92 e0       	ldi	r25, 0x02	; 2
+    1968:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    196c:	04 c0       	rjmp	.+8      	; 0x1976 <main+0x3d4>
+        else                        LCD_Print("DISPENSING S2");
+    196e:	8a e8       	ldi	r24, 0x8A	; 138
+    1970:	92 e0       	ldi	r25, 0x02	; 2
+    1972:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+        LCD_SetCursor(0, 1);
+    1976:	61 e0       	ldi	r22, 0x01	; 1
+    1978:	80 e0       	ldi	r24, 0x00	; 0
+    197a:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+        LCD_Print("Please wait");
+    197e:	88 e9       	ldi	r24, 0x98	; 152
+    1980:	92 e0       	ldi	r25, 0x02	; 2
+    1982:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+        dispenseStatus = Dispense_Product(selectedSlot);
+    1986:	80 2f       	mov	r24, r16
+    1988:	0e 94 8e 08 	call	0x111c	; 0x111c <_Z16Dispense_Producth>
+
+        if (dispenseStatus == DISPENSE_OK)
+    198c:	81 30       	cpi	r24, 0x01	; 1
+    198e:	59 f5       	brne	.+86     	; 0x19e6 <main+0x444>
+        {
+            LCD_Clear();
+    1990:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("ITEM DISPENSED");
+    1994:	84 ea       	ldi	r24, 0xA4	; 164
+    1996:	92 e0       	ldi	r25, 0x02	; 2
+    1998:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    199c:	61 e0       	ldi	r22, 0x01	; 1
+    199e:	80 e0       	ldi	r24, 0x00	; 0
+    19a0:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Balance:");
+    19a4:	88 ee       	ldi	r24, 0xE8	; 232
+    19a6:	91 e0       	ldi	r25, 0x01	; 1
+    19a8:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_PrintNumber(newBalance);
+    19ac:	8b 81       	ldd	r24, Y+3	; 0x03
+    19ae:	9c 81       	ldd	r25, Y+4	; 0x04
+    19b0:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+
+            delay_ms(1800);
+    19b4:	88 e0       	ldi	r24, 0x08	; 8
+    19b6:	97 e0       	ldi	r25, 0x07	; 7
+    19b8:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+            RC522_PrepareNewCard();
+    19bc:	0e 94 e0 05 	call	0xbc0	; 0xbc0 <_Z20RC522_PrepareNewCardv>
+
+            LCD_Clear();
+    19c0:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    19c4:	8d ec       	ldi	r24, 0xCD	; 205
+    19c6:	91 e0       	ldi	r25, 0x01	; 1
+    19c8:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    19cc:	61 e0       	ldi	r22, 0x01	; 1
+    19ce:	80 e0       	ldi	r24, 0x00	; 0
+    19d0:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Thank you");
+    19d4:	83 eb       	ldi	r24, 0xB3	; 179
+    19d6:	92 e0       	ldi	r25, 0x02	; 2
+    19d8:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    19dc:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    19e0:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+    19e4:	18 ce       	rjmp	.-976    	; 0x1616 <main+0x74>
+        {
+            /*
+               No product/drop was detected within six seconds.
+               Payment already succeeded, so refund is mandatory.
+            */
+            LCD_Clear();
+    19e6:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("DISPENSE FAILED");
+    19ea:	8d eb       	ldi	r24, 0xBD	; 189
+    19ec:	92 e0       	ldi	r25, 0x02	; 2
+    19ee:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    19f2:	61 e0       	ldi	r22, 0x01	; 1
+    19f4:	80 e0       	ldi	r24, 0x00	; 0
+    19f6:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            if (selectedSlot == SLOT_1) LCD_Print("SLOT 1 NO ITEM");
+    19fa:	01 30       	cpi	r16, 0x01	; 1
+    19fc:	29 f4       	brne	.+10     	; 0x1a08 <main+0x466>
+    19fe:	8d ec       	ldi	r24, 0xCD	; 205
+    1a00:	92 e0       	ldi	r25, 0x02	; 2
+    1a02:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+    1a06:	04 c0       	rjmp	.+8      	; 0x1a10 <main+0x46e>
+            else                        LCD_Print("SLOT 2 NO ITEM");
+    1a08:	8c ed       	ldi	r24, 0xDC	; 220
+    1a0a:	92 e0       	ldi	r25, 0x02	; 2
+    1a0c:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            delay_ms(1200);
+    1a10:	80 eb       	ldi	r24, 0xB0	; 176
+    1a12:	94 e0       	ldi	r25, 0x04	; 4
+    1a14:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+            LCD_Clear();
+    1a18:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("MONEY REFUND");
+    1a1c:	8b ee       	ldi	r24, 0xEB	; 235
+    1a1e:	92 e0       	ldi	r25, 0x02	; 2
+    1a20:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1a24:	61 e0       	ldi	r22, 0x01	; 1
+    1a26:	80 e0       	ldi	r24, 0x00	; 0
+    1a28:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Use paid card");
+    1a2c:	84 ec       	ldi	r24, 0xC4	; 196
+    1a2e:	90 e0       	ldi	r25, 0x00	; 0
+    1a30:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            delay_ms(1000);
+    1a34:	88 ee       	ldi	r24, 0xE8	; 232
+    1a36:	93 e0       	ldi	r25, 0x03	; 3
+    1a38:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+            Refund_Payment(
+                payerUid,
+                newBalance,
+                balance,
+                &refundedBalance
+            );
+    1a3c:	49 81       	ldd	r20, Y+1	; 0x01
+    1a3e:	5a 81       	ldd	r21, Y+2	; 0x02
+    1a40:	6b 81       	ldd	r22, Y+3	; 0x03
+    1a42:	7c 81       	ldd	r23, Y+4	; 0x04
+    1a44:	9e 01       	movw	r18, r28
+    1a46:	2b 5f       	subi	r18, 0xFB	; 251
+    1a48:	3f 4f       	sbci	r19, 0xFF	; 255
+    1a4a:	ce 01       	movw	r24, r28
+    1a4c:	07 96       	adiw	r24, 0x07	; 7
+    1a4e:	0e 94 ea 08 	call	0x11d4	; 0x11d4 <_Z14Refund_PaymentPKhjjPj>
+
+            LCD_Clear();
+    1a52:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("REFUND SUCCESS");
+    1a56:	88 ef       	ldi	r24, 0xF8	; 248
+    1a58:	92 e0       	ldi	r25, 0x02	; 2
+    1a5a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1a5e:	61 e0       	ldi	r22, 0x01	; 1
+    1a60:	80 e0       	ldi	r24, 0x00	; 0
+    1a62:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Balance:");
+    1a66:	88 ee       	ldi	r24, 0xE8	; 232
+    1a68:	91 e0       	ldi	r25, 0x01	; 1
+    1a6a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_PrintNumber(refundedBalance);
+    1a6e:	8d 81       	ldd	r24, Y+5	; 0x05
+    1a70:	9e 81       	ldd	r25, Y+6	; 0x06
+    1a72:	0e 94 1a 01 	call	0x234	; 0x234 <_Z15LCD_PrintNumberj>
+
+            delay_ms(2200);
+    1a76:	88 e9       	ldi	r24, 0x98	; 152
+    1a78:	98 e0       	ldi	r25, 0x08	; 8
+    1a7a:	0e 94 49 00 	call	0x92	; 0x92 <_Z8delay_msj>
+
+            RC522_PrepareNewCard();
+    1a7e:	0e 94 e0 05 	call	0xbc0	; 0xbc0 <_Z20RC522_PrepareNewCardv>
+
+            LCD_Clear();
+    1a82:	0e 94 ff 00 	call	0x1fe	; 0x1fe <_Z9LCD_Clearv>
+            LCD_Print("Remove card");
+    1a86:	8d ec       	ldi	r24, 0xCD	; 205
+    1a88:	91 e0       	ldi	r25, 0x01	; 1
+    1a8a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+            LCD_SetCursor(0, 1);
+    1a8e:	61 e0       	ldi	r22, 0x01	; 1
+    1a90:	80 e0       	ldi	r24, 0x00	; 0
+    1a92:	0e 94 07 01 	call	0x20e	; 0x20e <_Z13LCD_SetCursorhh>
+            LCD_Print("Money returned");
+    1a96:	87 e0       	ldi	r24, 0x07	; 7
+    1a98:	93 e0       	ldi	r25, 0x03	; 3
+    1a9a:	0e 94 0d 01 	call	0x21a	; 0x21a <_Z9LCD_PrintPKc>
+
+            waitForCardRemoval();
+    1a9e:	0e 94 9c 0a 	call	0x1538	; 0x1538 <_Z18waitForCardRemovalv>
+            resetAndShowReady();
+    1aa2:	0e 94 ce 0a 	call	0x159c	; 0x159c <_Z17resetAndShowReadyv>
+    1aa6:	b7 cd       	rjmp	.-1170   	; 0x1616 <main+0x74>
+
+00001aa8 <__umulhisi3>:
+    1aa8:	a2 9f       	mul	r26, r18
+    1aaa:	b0 01       	movw	r22, r0
+    1aac:	b3 9f       	mul	r27, r19
+    1aae:	c0 01       	movw	r24, r0
+    1ab0:	a3 9f       	mul	r26, r19
+    1ab2:	70 0d       	add	r23, r0
+    1ab4:	81 1d       	adc	r24, r1
+    1ab6:	11 24       	eor	r1, r1
+    1ab8:	91 1d       	adc	r25, r1
+    1aba:	b2 9f       	mul	r27, r18
+    1abc:	70 0d       	add	r23, r0
+    1abe:	81 1d       	adc	r24, r1
+    1ac0:	11 24       	eor	r1, r1
+    1ac2:	91 1d       	adc	r25, r1
+    1ac4:	08 95       	ret
+
+00001ac6 <_exit>:
+    1ac6:	f8 94       	cli
+
+00001ac8 <__stop_program>:
+    1ac8:	ff cf       	rjmp	.-2      	; 0x1ac8 <__stop_program>

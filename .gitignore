@@ -1,0 +1,16 @@
+
+# Android build files
+**/build/
+**/.gradle/
+
+# Android generated files
+local.properties
+*.iml
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

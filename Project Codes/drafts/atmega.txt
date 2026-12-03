@@ -1,0 +1,199 @@
+
+#define F_CPU 1000000UL
+#include <avr/io.h>
+#include <util/delay.h>
+
+// LCD pin mapping (same as your original)
+#define RS eS_PORTB0
+#define EN eS_PORTB1
+#define D4 eS_PORTD4
+#define D5 eS_PORTD6
+#define D6 eS_PORTD7
+#define D7 eS_PORTB2
+
+#include "lcd.h"
+
+// Hardware pins (same as your original)
+#define TRIG_PIN PD0
+#define ECHO_PIN PD3
+#define SERVO_PIN PD5
+#define TOUCH_PIN PD2
+#define LED_PIN PB3
+
+// ESP32 communication pins (using Port A as in your new code)
+#define ESP32_BALANCE_SIGNAL PA0    // INPUT: Signal from ESP32 (HIGH = sufficient balance ?30 BDT)
+#define ESP32_DISPENSE_COMPLETE PA1 // OUTPUT: Signal to ESP32 (HIGH = dispensing complete)
+
+// Servo positions
+//#define SERVO_STOP 184
+#define SERVO_STOP 187
+#define SERVO_ROTATE 250
+//#define SERVO_ROTATE 300
+#define FALL_THRESHOLD_CM 5
+#define PICKUP_THRESHOLD_CM 30
+
+void triggerUltrasonic() {
+	PORTD |= (1 << TRIG_PIN);
+	_delay_us(10);
+	PORTD &= ~(1 << TRIG_PIN);
+}
+
+uint16_t getDistance() {
+	triggerUltrasonic();
+
+	while (!(PIND & (1 << ECHO_PIN)));
+	TCNT1 = 0;
+	TCCR1B |= (1 << CS11);
+
+	while (PIND & (1 << ECHO_PIN));
+	TCCR1B = 0;
+	uint16_t count = TCNT1;
+
+	// Restore timer for PWM
+	TCCR1A = (1 << COM1A1) | (1 << WGM11);
+	TCCR1B = (1 << WGM13) | (1 << WGM12) | (1 << CS11);
+	ICR1 = 2500;
+
+	return count / 58;
+}
+
+void setupPWM() {
+	DDRD |= (1 << SERVO_PIN);
+	TCCR1A = (1 << COM1A1) | (1 << WGM11);
+	TCCR1B = (1 << WGM13) | (1 << WGM12) | (1 << CS11);
+	ICR1 = 2500;
+	OCR1A = SERVO_STOP;
+}
+
+int main(void) {
+	// Set pin directions
+	DDRD |= (1 << TRIG_PIN) | (1 << PD4) | (1 << PD6) | (1 << PD7); // Ultrasonic trig + LCD pins
+	DDRD &= ~((1 << ECHO_PIN) | (1 << TOUCH_PIN)); // inputs: echo, touch
+
+	// Port A setup for ESP32 communication
+	DDRA |= (1 << ESP32_DISPENSE_COMPLETE); // PA1 as output to ESP32
+	DDRA &= ~(1 << ESP32_BALANCE_SIGNAL);   // PA0 as input from ESP32
+
+	// Port B setup
+	DDRB |= (1 << PB0) | (1 << PB1) | (1 << PB2) | (1 << LED_PIN); // LCD + LED
+	DDRB &= ~(1 << PB3); // Keep PB3 available if needed
+
+	// Initialize ESP32 communication
+	PORTA &= ~(1 << ESP32_DISPENSE_COMPLETE); // Initialize dispense complete signal as LOW
+
+	setupPWM();
+	Lcd4_Init();
+	Lcd4_Clear();
+	Lcd4_Set_Cursor(1, 0);
+	Lcd4_Write_String("Welcome to");
+	Lcd4_Set_Cursor(2, 0);
+	Lcd4_Write_String("Smart Vending!");
+
+	uint8_t hasDispensed = 0;
+	uint8_t dispenseCompleteSignalSent = 0;
+
+	while (1) {
+		uint8_t touch = (PIND & (1 << TOUCH_PIN)) ? 1 : 0;
+		uint8_t esp32BalanceSignal = (PINA & (1 << ESP32_BALANCE_SIGNAL)) ? 1 : 0; // Read from ESP32 PA0
+		uint16_t distance = getDistance();
+
+		// Reset dispensing when snack is picked up
+		if (hasDispensed && distance > PICKUP_THRESHOLD_CM) {
+			hasDispensed = 0;
+
+			// Send completion signal to ESP32 (if not already sent)
+			if (!dispenseCompleteSignalSent) {
+				PORTA |= (1 << ESP32_DISPENSE_COMPLETE);  // Signal ESP32: dispensing complete
+				_delay_ms(100);                           // Hold signal for ESP32 to read
+				PORTA &= ~(1 << ESP32_DISPENSE_COMPLETE); // Reset signal
+				dispenseCompleteSignalSent = 1;
+			}
+
+			// Return to welcome screen
+			Lcd4_Clear();
+			Lcd4_Set_Cursor(1, 0);
+			Lcd4_Write_String("Welcome to");
+			Lcd4_Set_Cursor(2, 0);
+			Lcd4_Write_String("Smart Vending!");
+		}
+
+		// Reset the completion flag when ESP32 balance signal goes LOW (new transaction ready)
+		if (!esp32BalanceSignal) {
+			dispenseCompleteSignalSent = 0;
+		}
+
+		// Display current status based on ESP32 signal and dispensing state
+		if (!hasDispensed) {
+			if (esp32BalanceSignal) {
+				// Payment confirmed by ESP32 - ready to dispense
+				Lcd4_Clear();
+				Lcd4_Set_Cursor(1, 0);
+				Lcd4_Write_String("Payment OK!");
+				Lcd4_Set_Cursor(2, 0);
+				Lcd4_Write_String("Touch to get");
+
+				// LED on when payment is sufficient
+				PORTB |= (1 << LED_PIN);
+				} else {
+				// No payment signal from ESP32 - show welcome message
+				Lcd4_Clear();
+				Lcd4_Set_Cursor(1, 0);
+				Lcd4_Write_String("Welcome to");
+				Lcd4_Set_Cursor(2, 0);
+				Lcd4_Write_String("Smart Vending!");
+
+				// LED off when no payment
+				PORTB &= ~(1 << LED_PIN);
+			}
+		}
+
+		// Dispense logic - only when payment confirmed by ESP32
+		if (touch && esp32BalanceSignal && !hasDispensed) {
+			// Dispense snack
+			Lcd4_Clear();
+			Lcd4_Set_Cursor(1, 0);
+			Lcd4_Write_String("Dispensing...");
+			Lcd4_Set_Cursor(2, 0);
+			Lcd4_Write_String("Please wait");
+
+			OCR1A = SERVO_ROTATE;
+
+			while (1) {
+				distance = getDistance();
+				if (distance >= 0 && distance <= FALL_THRESHOLD_CM) {
+					OCR1A = SERVO_STOP;
+
+					// Blink LED to indicate successful dispensing
+					for (int i = 0; i < 5; i++) {
+						PORTB |= (1 << LED_PIN);
+						_delay_ms(100);
+						PORTB &= ~(1 << LED_PIN);
+						_delay_ms(100);
+					}
+
+					Lcd4_Clear();
+					Lcd4_Set_Cursor(1, 0);
+					Lcd4_Write_String("Grab your snack!");
+					Lcd4_Set_Cursor(2, 0);
+					Lcd4_Write_String("Enjoy!");
+					
+					hasDispensed = 1;
+					break;
+				}
+				_delay_ms(200);
+			}
+			} else if (touch && !esp32BalanceSignal) {
+			// Touch detected but no payment confirmed by ESP32
+			Lcd4_Clear();
+			Lcd4_Set_Cursor(1, 0);
+			Lcd4_Write_String("No payment!");
+			Lcd4_Set_Cursor(2, 0);
+			Lcd4_Write_String("Use ESP32 first");
+			_delay_ms(3000);
+		}
+
+		_delay_ms(100);
+	}
+
+	return 0;
+}
